@@ -1,4 +1,3 @@
-
 import React from 'react';
 import type { SelfTestResults, SelfTestState } from '../types';
 
@@ -45,21 +44,21 @@ export const MonitorPanel: React.FC<MonitorPanelProps> = ({ reflexiveCheck, onSe
       <h2 className="text-xl font-semibold text-white mb-2">SELF-TEST</h2>
       <div className="space-y-2">
         <TestButton 
-          label="/check-sics-compliance" 
-          onClick={() => onSelfTest('sics')} 
-          status={selfTestResults.sics}
+          label="Check CFDI"
+          onClick={() => onSelfTest('cfdi')}
+          status={selfTestResults.cfdi}
           disabled={isProcessing}
         />
         <TestButton 
-          label="/validate-token-budget" 
-          onClick={() => onSelfTest('tokenBudget')}
-          status={selfTestResults.tokenBudget}
+          label="Check BAI"
+          onClick={() => onSelfTest('bai')}
+          status={selfTestResults.bai}
           disabled={isProcessing}
         />
         <TestButton 
-          label="/assert-cbt-novelty-score" 
-          onClick={() => onSelfTest('cbtNovelty')}
-          status={selfTestResults.cbtNovelty}
+          label="Verify VPT"
+          onClick={() => onSelfTest('vpt')}
+          status={selfTestResults.vpt}
           disabled={isProcessing}
         />
       </div>

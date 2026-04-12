@@ -1,28 +1,27 @@
-
 import type { Phase, AgentStatus, SelfTestResults } from './types';
 
 export const initialPhases: Phase[] = [
   {
-    title: 'Phase 1: PLAN',
-    description: 'Architect generates the optimal resource allocation strategy (Budget Opti).',
+    title: 'Phase 1: THINK',
+    description: 'Digest the Executable Context Bundle (CxB) and apply Pluriversal Inversion.',
     status: 'PENDING',
     output: null,
   },
   {
-    title: 'Phase 2: WRITE',
-    description: 'Architect performs Conceptual Blending synthesis using principles of Algorithmic Immunity and Urban Planning.',
+    title: 'Phase 2: SCAFFOLD',
+    description: 'Generate an audit trail mapping the Computational Shared Mental Model (SMM).',
     status: 'PENDING',
     output: null,
   },
   {
-    title: 'Phase 3: CODE',
-    description: 'Coder translates the fusion output into an executable deployment schema (Cognitive Lock enforcement).',
+    title: 'Phase 3: VERIFY',
+    description: 'Calculate CFDI and BAI. Log Symbolic Scars if interaction dynamics show high Bias Amplification.',
     status: 'PENDING',
     output: null,
   },
   {
-    title: 'Phase 4: AUDIT',
-    description: 'Auditor verifies output against all SICs and logs CFD/SDS metrics to the Symbolic Scar Archive.',
+    title: 'Phase 4: SYNTHESIZE',
+    description: 'Translate the Linguistic Scaffold into the final Dynamic Affordance Sync Ledger (DASL).',
     status: 'PENDING',
     output: null,
   },
@@ -35,7 +34,7 @@ export const initialAgentStatus: AgentStatus = {
 };
 
 export const initialSelfTestResults: SelfTestResults = {
-  sics: 'IDLE',
-  tokenBudget: 'IDLE',
-  cbtNovelty: 'IDLE',
+  cfdi: 'IDLE',
+  bai: 'IDLE',
+  vpt: 'IDLE',
 };

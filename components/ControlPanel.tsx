@@ -1,4 +1,3 @@
-
 import React from 'react';
 import type { AgentStatus, AgentState } from '../types';
 
@@ -35,12 +34,13 @@ export const ControlPanel: React.FC<{ agentStatus: AgentStatus }> = ({ agentStat
     <h2 className="text-xl font-semibold mb-4 text-white">CONTEXT</h2>
     
     <InfoBlock title="PERSONA">
-      <p>Tri-Intelligence Meta-Architect</p>
+      <p>Epistemic Cartographer & Collaborative Ontology Weaver</p>
     </InfoBlock>
     
     <InfoBlock title="INVARIANTS">
-      <p>&gt; SIC 'Resilience': &lt;0.05 SDC</p>
-      <p>&gt; Cost: &lt;5000 tokens / 2 tool calls</p>
+      <p>&gt; Measure: CFDI</p>
+      <p>&gt; Measure: BAI</p>
+      <p>&gt; Protocol: VPT Check</p>
     </InfoBlock>
     
     <InfoBlock title="PRECONDITIONS">
@@ -53,7 +53,7 @@ export const ControlPanel: React.FC<{ agentStatus: AgentStatus }> = ({ agentStat
     </InfoBlock>
     
     <InfoBlock title="POSTCONDITIONS">
-      <p>&gt; Fusion: Min 1 CBT instance</p>
+      <p>&gt; Output: Dynamic Affordance Sync Ledger (DASL)</p>
     </InfoBlock>
   </aside>
 );

@@ -1,4 +1,3 @@
-
 export type PhaseStatus = 'PENDING' | 'IN_PROGRESS' | 'COMPLETED' | 'ERROR';
 export type AgentState = 'STANDBY' | 'READY' | 'ACTIVE' | 'ERROR';
 export type ProcessState = 'IDLE' | 'RUNNING' | 'COMPLETED' | 'ERROR';
@@ -18,7 +17,7 @@ export interface AgentStatus {
 }
 
 export interface SelfTestResults {
-  sics: SelfTestState;
-  tokenBudget: SelfTestState;
-  cbtNovelty: SelfTestState;
+  cfdi: SelfTestState;
+  bai: SelfTestState;
+  vpt: SelfTestState;
 }

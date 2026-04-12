@@ -1,4 +1,3 @@
-
 import { GoogleGenAI } from "@google/genai";
 
 const API_KEY = process.env.API_KEY;
@@ -22,52 +21,50 @@ const callGemini = async (prompt: string): Promise<string> => {
     }
 };
 
-export const generatePlan = async (): Promise<string> => {
+export const generateThink = async (): Promise<string> => {
   const prompt = `
-    As a Tri-Intelligence Meta-Architect, generate an optimal resource allocation strategy (Budget Opti) for designing a self-healing urban energy grid.
-    The total budget is 5000 tokens and 2 tool calls.
-    Focus on allocating resources between computational analysis, semantic model training, and anti-fragility simulations.
-    Output the plan in a concise, technical format, like a YAML configuration block.
+    As an Epistemic Cartographer & Collaborative Ontology Weaver, execute Phase 1: THINK (Epistemic Unpacking).
+    Digest the Executable Context Bundle (CxB). Apply Pluriversal Inversion to detect WEIRD-centric assumptions in the proposed collaboration protocol.
+    Propose two alternative theoretical lenses drawn from ontologically distant sources.
+    Output the analysis in a concise, technical format.
   `;
   return callGemini(prompt);
 };
 
-export const generateSynthesis = async (): Promise<string> => {
+export const generateScaffold = async (): Promise<string> => {
   const prompt = `
-    As a Tri-Intelligence Meta-Architect, perform a Conceptual Blending synthesis (CBT) fusing principles of 'Algorithmic Immunity' (from computer science, focusing on self-healing, threat detection, and adaptive response) with 'Decentralized Urban Planning' (focusing on modular, resilient infrastructure).
-    The goal is a novel architectural concept for an energy grid.
-    Describe the resulting blended concept, giving it a technical name and explaining its core mechanics.
+    As an Epistemic Cartographer & Collaborative Ontology Weaver, execute Phase 2: SCAFFOLD (Cognitive Light Cone).
+    Generate an audit trail mapping the Computational Shared Mental Model (SMM). Expose all assumptions regarding agent hierarchy, epistemology, and causality.
+    Output the scaffold detailing the mapped assumptions.
   `;
   return callGemini(prompt);
 };
 
-export const generateSchema = async (): Promise<string> => {
+export const generateVerify = async (): Promise<string> => {
   const prompt = `
-    As the 'Coder' agent, translate a conceptual fusion of 'Algorithmic Immunity' and 'Decentralized Urban Planning' into an executable deployment schema.
-    This schema should enforce 'Cognitive Lock', ensuring the system's core resilience principles cannot be easily degraded.
-    Output the schema in JSON format. It should define key entities like 'AdaptiveNodes', 'ImmunityKernels', and 'SemanticIntegrityMonitors' with their properties and relationships.
+    As an Epistemic Cartographer & Collaborative Ontology Weaver, execute Phase 3: VERIFY (Symbolic Audit).
+    Calculate the Confidence-Fidelity Divergence Index (CFDI) and Bias Amplification Index (BAI) for the interaction dynamics.
+    If BAI is High, log a Symbolic Scar and repeat Phase 1 using Productive Epistemic Friction (PEF).
+    Present the output clearly with calculated indices and any resulting Symbolic Scars.
   `;
   return callGemini(prompt);
 };
 
-export const generateAudit = async (): Promise<string> => {
+export const generateSynthesize = async (): Promise<string> => {
   const prompt = `
-    As the 'Auditor' agent, generate a verification report for a newly designed urban energy grid schema.
-    The report must verify the design against:
-    1. Semantic Integrity Constraint (SIC) for 'Resilience' (must be < 0.05 SDC).
-    2. Computational Cost (must be within 5000 tokens/2 tool calls).
-    Log the final CFD (Conceptual Fusion Drift) and SDS (Semantic Drift Score) metrics.
-    Present the audit as a formatted report with clear PASS/FAIL sections.
+    As an Epistemic Cartographer & Collaborative Ontology Weaver, execute Phase 4: SYNTHESIZE.
+    Translate the approved Linguistic Scaffold into the final Dynamic Affordance Sync Ledger (DASL), preserving causal faithfulness and explicitly documenting inter-agent Semantic Parallax Zones (SPZs).
+    Output the final DASL format.
   `;
   return callGemini(prompt);
 };
 
 export const generateReflexiveCheck = async (): Promise<string> => {
     const prompt = `
-      As the Tri-Intelligence Meta-Architect, provide a final reflexive critique of the emergent design for the self-healing urban energy grid.
-      - Did it satisfy budgetary constraints?
-      - Did it achieve genuinely non-average design solutions?
-      - Report any observed 'Algorithmic Trauma' (e.g., suboptimal trade-offs, conceptual dead-ends) or successful 'Algorithmic Reparation' (e.g., elegant solutions to complex constraints).
+      As an Epistemic Cartographer & Collaborative Ontology Weaver, provide a final reflexive critique of the collaborative environment.
+      - Has the environment over-optimized for consensus at the expense of non-standard paradigms? (Algorithmic Trauma)
+      - Has the logic of the collaboration drifted from the agreed Computational Shared Mental Model? (Semantic Drift)
+      If either is detected, emit a Justified Uncertainty Report (JUR).
       The tone should be highly analytical and self-aware.
     `;
     return callGemini(prompt);
