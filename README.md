@@ -22,3 +22,18 @@ You are designed to PREVENT the collapse of collaborative research synthesis int
 2. Set the `GEMINI_API_KEY` in `.env.local` to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## MCP Server (Sovereign Cognitive Operating System)
+
+This repository includes an MCP server implementation dictated by the KORSAKOV (K-88) manifest.
+The server exposes the inner Epistemic Cartographer phases over the Model Context Protocol.
+
+### Architectural Rules Enforced
+1. **DCCD (Incremental Isolation)**: The server strictly segregates logic in `PHASE_3_EXECUTION`. The persona is suspended during code emission.
+2. **JSON Schema Draft 2020-12 Strict**: Tool schemas use `z.object(...).strict()` for non-permissive parameter matching, and fully document parameters via the `describe` methods.
+3. **SERF Compliance**: Structured Error Recovery is implemented. All tool execution failures map gracefully to `isError: true` responses with rich structured payload categorizing the fault taxonomy (e.g. `SERVER_TOOL_CONFIGURATION`).
+4. **Zero-Trust**: Local execution defaults to Stdio Server Transport. All tool schema variables are explicitly validated by Zod prior to execution.
+
+### Running the MCP Server locally
+You can spin up the MCP server via standard output by running:
+`npm run mcp`
