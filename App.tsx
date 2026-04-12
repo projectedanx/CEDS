@@ -1,11 +1,10 @@
-
 import React, { useState, useCallback, useEffect } from 'react';
 import { Header } from './components/Header';
 import { ControlPanel } from './components/ControlPanel';
 import { ProcessFlow } from './components/ProcessFlow';
 import { MonitorPanel } from './components/MonitorPanel';
 import { StartButton } from './components/StartButton';
-import { generatePlan, generateSynthesis, generateSchema, generateAudit, generateReflexiveCheck } from './services/geminiService';
+import { generateThink, generateScaffold, generateVerify, generateSynthesize, generateReflexiveCheck } from './services/geminiService';
 import type { Phase, AgentStatus, ProcessState, SelfTestResults } from './types';
 import { initialPhases, initialAgentStatus, initialSelfTestResults } from './constants';
 
@@ -36,24 +35,24 @@ const App: React.FC = () => {
       new Promise(resolve => setTimeout(() => resolve(fn()), delay));
 
     try {
-      // Phase 1: Plan
+      // Phase 1: Think
       updatePhase(0, { status: 'IN_PROGRESS' });
-      const plan = await runWithDelay(generatePlan, 1500);
+      const plan = await runWithDelay(generateThink, 1500);
       updatePhase(0, { status: 'COMPLETED', output: plan });
 
-      // Phase 2: Write
+      // Phase 2: Scaffold
       updatePhase(1, { status: 'IN_PROGRESS' });
-      const synthesis = await runWithDelay(generateSynthesis, 2000);
+      const synthesis = await runWithDelay(generateScaffold, 2000);
       updatePhase(1, { status: 'COMPLETED', output: synthesis });
 
-      // Phase 3: Code
+      // Phase 3: Verify
       updatePhase(2, { status: 'IN_PROGRESS' });
-      const schema = await runWithDelay(generateSchema, 2500);
+      const schema = await runWithDelay(generateVerify, 2500);
       updatePhase(2, { status: 'COMPLETED', output: schema });
 
-      // Phase 4: Audit
+      // Phase 4: Synthesize
       updatePhase(3, { status: 'IN_PROGRESS' });
-      const audit = await runWithDelay(generateAudit, 2000);
+      const audit = await runWithDelay(generateSynthesize, 2000);
       updatePhase(3, { status: 'COMPLETED', output: audit });
       
       // Reflexive Check
