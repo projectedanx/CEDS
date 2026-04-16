@@ -1,5 +1,5 @@
 import React from 'react';
-import type { AgentStatus, AgentState } from '../types';
+import type { AgentStatus, AgentState } from '../../../domain/types';
 
 const StatusIndicator: React.FC<{ status: AgentState }> = ({ status }) => {
   const statusClasses = {

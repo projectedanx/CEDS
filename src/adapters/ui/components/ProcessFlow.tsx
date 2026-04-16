@@ -1,6 +1,6 @@
 
 import React from 'react';
-import type { Phase as PhaseType } from '../types';
+import type { Phase as PhaseType } from '../../../domain/types';
 import { PhaseCard } from './PhaseCard';
 
 interface ProcessFlowProps {

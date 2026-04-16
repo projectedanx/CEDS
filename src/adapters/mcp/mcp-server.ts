@@ -5,7 +5,7 @@ process.env.API_KEY = process.env.API_KEY || process.env.GEMINI_API_KEY || "dumm
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { generateThink, generateScaffold, generateVerify, generateSynthesize, generateReflexiveCheck } from "./services/geminiService.js";
+import { generateThink, generateScaffold, generateVerify, generateSynthesize, generateReflexiveCheck } from "../ai/geminiService.js";
 
 const server = new McpServer({
   name: "korsakov-scos-server",

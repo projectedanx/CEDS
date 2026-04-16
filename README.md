@@ -37,3 +37,14 @@ The server exposes the inner Epistemic Cartographer phases over the Model Contex
 ### Running the MCP Server locally
 You can spin up the MCP server via standard output by running:
 `npm run mcp`
+
+## Hexagonal Refactoring & Causal Sculpting Update
+This repository has been strictly re-architected following the principles of Hexagonal Architecture (Ports and Adapters).
+- `src/domain`: Epistemic workflow pure logic and invariats.
+- `src/ports`: Contracts for external AI synthesis.
+- `src/adapters`:
+  - `ai`: Secondary adapter handling Gemini API.
+  - `ui`: Primary adapter containing the React visual simulation.
+  - `mcp`: Primary adapter housing the sovereign Cognitive Operating System server.
+
+The Mereological Mandate is enforced. The UI and MCP do not pollute each other's dependency contexts. See `docs/architecture` for detailed C4 Models, Context Maps, and ADRs documenting the trade-offs of this topological refactor.

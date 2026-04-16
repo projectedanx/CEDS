@@ -1,4 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
+import { IAIService } from "../../ports/aiService";
 
 const API_KEY = process.env.API_KEY;
 

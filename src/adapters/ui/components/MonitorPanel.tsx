@@ -1,5 +1,5 @@
 import React from 'react';
-import type { SelfTestResults, SelfTestState } from '../types';
+import type { SelfTestResults, SelfTestState } from '../../../domain/types';
 
 interface MonitorPanelProps {
   reflexiveCheck: string;
