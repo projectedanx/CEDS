@@ -1,6 +1,6 @@
 
 import React from 'react';
-import type { ProcessState } from '../types';
+import type { ProcessState } from '../../../domain/types';
 import { PlayIcon, ArrowPathIcon, CogIcon } from './icons/Icons';
 
 interface StartButtonProps {

@@ -1,6 +1,6 @@
 
 import React from 'react';
-import type { Phase } from '../types';
+import type { Phase } from '../../../domain/types';
 import { CheckCircleIcon, ClockIcon, ExclamationCircleIcon, CogIcon } from './icons/Icons';
 
 const StatusIcon: React.FC<{ status: Phase['status'] }> = ({ status }) => {

@@ -4,9 +4,9 @@ import { ControlPanel } from './components/ControlPanel';
 import { ProcessFlow } from './components/ProcessFlow';
 import { MonitorPanel } from './components/MonitorPanel';
 import { StartButton } from './components/StartButton';
-import { generateThink, generateScaffold, generateVerify, generateSynthesize, generateReflexiveCheck } from './services/geminiService';
-import type { Phase, AgentStatus, ProcessState, SelfTestResults } from './types';
-import { initialPhases, initialAgentStatus, initialSelfTestResults } from './constants';
+import { generateThink, generateScaffold, generateVerify, generateSynthesize, generateReflexiveCheck } from '../ai/geminiService';
+import type { Phase, AgentStatus, ProcessState, SelfTestResults } from '../../domain/types';
+import { initialPhases, initialAgentStatus, initialSelfTestResults } from '../../domain/constants';
 
 const App: React.FC = () => {
   const [processState, setProcessState] = useState<ProcessState>('IDLE');
