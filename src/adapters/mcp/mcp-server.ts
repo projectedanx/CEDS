@@ -5,7 +5,7 @@ process.env.API_KEY = process.env.API_KEY || process.env.GEMINI_API_KEY || "dumm
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { generateThink, generateScaffold, generateVerify, generateSynthesize, generateReflexiveCheck } from "../ai/geminiService.js";
+import { generateAudioSkeleton, generateVisualStructure, generateTypographicLayer, generateSonicSculpting, generateExportAudit } from "../ai/geminiService.js";
 
 const server = new McpServer({
   name: "korsakov-scos-server",
@@ -15,42 +15,41 @@ const server = new McpServer({
 // KORSAKOV: PHASE_3_EXECUTION. Persona suspended. Type-system active.
 // 6-component rubric: Purpose✓ Guidelines✓ Limitations✓ Params✓ Length✓
 server.registerTool(
-  "execute_epistemic_phase",
+  "execute_retention_phase",
   {
-    title: "Execute Epistemic Phase",
+    title: "Execute Retention Phase",
     description: [
-      "PURPOSE: Executes a designated phase of the Pluriversal Inversion process",
-      "(THINK, SCAFFOLD, VERIFY, SYNTHESIZE, REFLEXIVE_CHECK) using Gemini 2.5 Pro.",
-      "GUIDELINES: Invoke when the agent needs to transition through the epistemic workflow",
-      "or perform reflexive environmental audits.",
+      "PURPOSE: Executes a designated phase of The Retention Pipeline",
+      "(AUDIO_SKELETON, VISUAL_STRUCTURE, TYPOGRAPHIC_LAYER, SONIC_SCULPTING, EXPORT_AUDIT) using Gemini 2.5 Pro.",
+      "GUIDELINES: Invoke when the agent needs to transition through the retention workflow.",
       "LIMITATIONS: phase must be one of the explicitly enumerated values.",
       "Synchronous execution may take up to several seconds.",
-      "PARAMETERS: phase - Valid epistemic phase identifier.",
+      "PARAMETERS: phase - Valid retention phase identifier.",
     ].join(" "),
     inputSchema: z.object({
       phase: z
-        .enum(["THINK", "SCAFFOLD", "VERIFY", "SYNTHESIZE", "REFLEXIVE_CHECK"])
-        .describe("Valid epistemic phase identifier to execute."),
+        .enum(["AUDIO_SKELETON", "VISUAL_STRUCTURE", "TYPOGRAPHIC_LAYER", "SONIC_SCULPTING", "EXPORT_AUDIT"])
+        .describe("Valid retention phase identifier to execute."),
     }).strict(),
   },
   async ({ phase }) => {
     try {
       let result = "";
       switch (phase) {
-        case "THINK":
-          result = await generateThink();
+        case "AUDIO_SKELETON":
+          result = await generateAudioSkeleton();
           break;
-        case "SCAFFOLD":
-          result = await generateScaffold();
+        case "VISUAL_STRUCTURE":
+          result = await generateVisualStructure();
           break;
-        case "VERIFY":
-          result = await generateVerify();
+        case "TYPOGRAPHIC_LAYER":
+          result = await generateTypographicLayer();
           break;
-        case "SYNTHESIZE":
-          result = await generateSynthesize();
+        case "SONIC_SCULPTING":
+          result = await generateSonicSculpting();
           break;
-        case "REFLEXIVE_CHECK":
-          result = await generateReflexiveCheck();
+        case "EXPORT_AUDIT":
+          result = await generateExportAudit();
           break;
         default:
           return {

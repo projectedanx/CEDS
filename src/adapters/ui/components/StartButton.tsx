@@ -1,4 +1,3 @@
-
 import React from 'react';
 import type { ProcessState } from '../../../domain/types';
 import { PlayIcon, ArrowPathIcon, CogIcon } from './icons/Icons';
@@ -15,15 +14,15 @@ export const StartButton: React.FC<StartButtonProps> = ({ processState, onStart,
   const isFinished = processState === 'COMPLETED' || processState === 'ERROR';
 
   const baseClasses = "w-full flex items-center justify-center p-4 text-lg font-bold rounded-lg transition-all duration-300 focus:outline-none focus:ring-4";
-  const idleClasses = "bg-cyan-600 hover:bg-cyan-500 text-white focus:ring-cyan-400";
-  const runningClasses = "bg-gray-700 text-gray-400 cursor-not-allowed";
-  const finishedClasses = "bg-indigo-600 hover:bg-indigo-500 text-white focus:ring-indigo-400";
+  const idleClasses = "bg-[#FF2A00] hover:bg-[#FF2A00]/80 text-white focus:ring-[#FF2A00]/50";
+  const runningClasses = "bg-[#111111] text-[#FFE600] border border-[#FFE600] cursor-not-allowed";
+  const finishedClasses = "bg-[#111111] hover:bg-gray-800 text-white border border-gray-700 focus:ring-gray-700";
 
   if (isRunning) {
     return (
       <div className={`mt-4 ${baseClasses} ${runningClasses}`}>
         <CogIcon className="w-6 h-6 mr-2 animate-spin" />
-        GENERATING BLUEPRINT...
+        AUDITING PIPELINE...
       </div>
     );
   }
@@ -32,7 +31,7 @@ export const StartButton: React.FC<StartButtonProps> = ({ processState, onStart,
     return (
       <button onClick={onReset} className={`mt-4 ${baseClasses} ${finishedClasses}`}>
         <ArrowPathIcon className="w-6 h-6 mr-2" />
-        RESET SIMULATION
+        RESET AUDIT
       </button>
     );
   }
@@ -40,7 +39,7 @@ export const StartButton: React.FC<StartButtonProps> = ({ processState, onStart,
   return (
     <button onClick={onStart} className={`mt-4 ${baseClasses} ${idleClasses}`}>
       <PlayIcon className="w-6 h-6 mr-2" />
-      INITIATE BLUEPRINT GENERATION
+      INITIATE RETENTION AUDIT
     </button>
   );
 };

@@ -16,8 +16,8 @@ const TestButton: React.FC<{
 }> = ({ label, onClick, status, disabled }) => {
   const baseClasses = "w-full text-left p-2 rounded-md font-mono text-sm transition-all duration-200";
   const statusClasses = {
-    IDLE: "bg-gray-700 hover:bg-cyan-700 text-gray-300",
-    CHECKING: "bg-yellow-600 text-white animate-pulse",
+    IDLE: "bg-gray-700 hover:bg-[#FF2A00]/80 text-gray-300",
+    CHECKING: "bg-[#FFE600] text-black animate-pulse",
     PASS: "bg-green-600 text-white",
     FAIL: "bg-red-600 text-white"
   };
@@ -39,26 +39,26 @@ const TestButton: React.FC<{
 }
 
 export const MonitorPanel: React.FC<MonitorPanelProps> = ({ reflexiveCheck, onSelfTest, selfTestResults, isProcessing }) => (
-  <aside className="bg-gray-800/50 p-4 rounded-lg border border-gray-700 h-full flex flex-col">
+  <aside className="bg-[#111111]/80 p-4 rounded-lg border border-gray-700 h-full flex flex-col">
     <div className="mb-4">
       <h2 className="text-xl font-semibold text-white mb-2">SELF-TEST</h2>
       <div className="space-y-2">
         <TestButton 
-          label="Check CFDI"
-          onClick={() => onSelfTest('cfdi')}
-          status={selfTestResults.cfdi}
+          label="Check DAQ (Dead Air)"
+          onClick={() => onSelfTest('daq')}
+          status={selfTestResults.daq}
           disabled={isProcessing}
         />
         <TestButton 
-          label="Check BAI"
-          onClick={() => onSelfTest('bai')}
-          status={selfTestResults.bai}
+          label="Check CPM (Pacing)"
+          onClick={() => onSelfTest('cpm')}
+          status={selfTestResults.cpm}
           disabled={isProcessing}
         />
         <TestButton 
-          label="Verify VPT"
-          onClick={() => onSelfTest('vpt')}
-          status={selfTestResults.vpt}
+          label="Verify LUFS (Audio)"
+          onClick={() => onSelfTest('lufs')}
+          status={selfTestResults.lufs}
           disabled={isProcessing}
         />
       </div>

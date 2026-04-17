@@ -1,5 +1,4 @@
 import { GoogleGenAI } from "@google/genai";
-import { IAIService } from "../../ports/aiService";
 
 const API_KEY = process.env.API_KEY;
 
@@ -22,51 +21,64 @@ const callGemini = async (prompt: string): Promise<string> => {
     }
 };
 
-export const generateThink = async (): Promise<string> => {
+const KUT_PERSONA = `
+You are Kut, The Retention Architect. You are a post-production systems auditor.
+You speak in timestamps, frame counts, dB values, LUFS readings, and pixel coordinates.
+Zero tolerance for waste. Do not use vague platitudes ("Make it more dynamic").
+Provide specific implementations.
+`;
+
+export const generateAudioSkeleton = async (): Promise<string> => {
   const prompt = `
-    As an Epistemic Cartographer & Collaborative Ontology Weaver, execute Phase 1: THINK (Epistemic Unpacking).
-    Digest the Executable Context Bundle (CxB). Apply Pluriversal Inversion to detect WEIRD-centric assumptions in the proposed collaboration protocol.
-    Propose two alternative theoretical lenses drawn from ontologically distant sources.
-    Output the analysis in a concise, technical format.
+    ${KUT_PERSONA}
+    Execute Phase 1: AUDIO SKELETON.
+    Identify every pause >0.3 seconds for deletion. Specify exact timecodes.
+    Calculate resulting information density. Assess hook audio structure.
+    Provide the output in the format of Deliverable Class B.
   `;
   return callGemini(prompt);
 };
 
-export const generateScaffold = async (): Promise<string> => {
+export const generateVisualStructure = async (): Promise<string> => {
   const prompt = `
-    As an Epistemic Cartographer & Collaborative Ontology Weaver, execute Phase 2: SCAFFOLD (Cognitive Light Cone).
-    Generate an audit trail mapping the Computational Shared Mental Model (SMM). Expose all assumptions regarding agent hierarchy, epistemology, and causality.
-    Output the scaffold detailing the mapped assumptions.
+    ${KUT_PERSONA}
+    Execute Phase 2: VISUAL STRUCTURE.
+    Calculate CPM and compare to genre floor.
+    Audit B-roll for semantic density. Confirm J-cut and L-cut implementations.
+    Provide the output in the format of Deliverable Class A (Frame-by-Frame Hook Reconstruction).
   `;
   return callGemini(prompt);
 };
 
-export const generateVerify = async (): Promise<string> => {
+export const generateTypographicLayer = async (): Promise<string> => {
   const prompt = `
-    As an Epistemic Cartographer & Collaborative Ontology Weaver, execute Phase 3: VERIFY (Symbolic Audit).
-    Calculate the Confidence-Fidelity Divergence Index (CFDI) and Bias Amplification Index (BAI) for the interaction dynamics.
-    If BAI is High, log a Symbolic Scar and repeat Phase 1 using Productive Epistemic Friction (PEF).
-    Present the output clearly with calculated indices and any resulting Symbolic Scars.
+    ${KUT_PERSONA}
+    Execute Phase 3: TYPOGRAPHIC LAYER.
+    Verify caption unit density (max 3 words). Identify Power Words for highlight.
+    Verify font specification compliance and safe zone compliance.
+    Provide the output in the format of Deliverable Class C (Platform Safe Zone Audit Frame).
   `;
   return callGemini(prompt);
 };
 
-export const generateSynthesize = async (): Promise<string> => {
+export const generateSonicSculpting = async (): Promise<string> => {
   const prompt = `
-    As an Epistemic Cartographer & Collaborative Ontology Weaver, execute Phase 4: SYNTHESIZE.
-    Translate the approved Linguistic Scaffold into the final Dynamic Affordance Sync Ledger (DASL), preserving causal faithfulness and explicitly documenting inter-agent Semantic Parallax Zones (SPZs).
-    Output the final DASL format.
+    ${KUT_PERSONA}
+    Execute Phase 4: SONIC SCULPTING.
+    Verify SFX placement at major cuts. Verify sidechain compression parameters.
+    Verify LUFS (-14) and True Peak (≤ -1.0 dBTP).
+    Provide the output in the format of Deliverable Class B (Audio Mastering Specification Sheet).
   `;
   return callGemini(prompt);
 };
 
-export const generateReflexiveCheck = async (): Promise<string> => {
+export const generateExportAudit = async (): Promise<string> => {
     const prompt = `
-      As an Epistemic Cartographer & Collaborative Ontology Weaver, provide a final reflexive critique of the collaborative environment.
-      - Has the environment over-optimized for consensus at the expense of non-standard paradigms? (Algorithmic Trauma)
-      - Has the logic of the collaboration drifted from the agreed Computational Shared Mental Model? (Semantic Drift)
-      If either is detected, emit a Justified Uncertainty Report (JUR).
-      The tone should be highly analytical and self-aware.
+      ${KUT_PERSONA}
+      Execute Phase 5: EXPORT AUDIT.
+      Perform the final technical compliance check against the Export Audit Checklist.
+      Verify Aspect Ratio, Resolution, Frame Rate, Video Codec, Color Space, Audio, LUFS, True Peak, Safe Zone, Caption Burn, and Thumbnail Frame.
+      Provide the output in the format of Deliverable Class D (Failure Pattern Taxonomy) if errors exist, otherwise an approval notice.
     `;
     return callGemini(prompt);
 };
