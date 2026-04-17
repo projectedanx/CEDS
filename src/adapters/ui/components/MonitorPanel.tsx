@@ -16,10 +16,10 @@ const TestButton: React.FC<{
 }> = ({ label, onClick, status, disabled }) => {
   const baseClasses = "w-full text-left p-2 rounded-md font-mono text-sm transition-all duration-200";
   const statusClasses = {
-    IDLE: "bg-gray-700 hover:bg-[#FF2A00]/80 text-gray-300",
-    CHECKING: "bg-[#FFE600] text-black animate-pulse",
-    PASS: "bg-green-600 text-white",
-    FAIL: "bg-red-600 text-white"
+    IDLE: "bg-gray-700 hover:bg-[#00FF41]/30 text-gray-300 border border-transparent hover:border-[#00FF41]",
+    CHECKING: "bg-[#00FF41]/20 text-[#00FF41] border border-[#00FF41] animate-pulse",
+    PASS: "bg-[#00FF41] text-black font-bold",
+    FAIL: "bg-red-600 text-white font-bold"
   };
   const statusText = {
     IDLE: 'RUN',
@@ -41,33 +41,33 @@ const TestButton: React.FC<{
 export const MonitorPanel: React.FC<MonitorPanelProps> = ({ reflexiveCheck, onSelfTest, selfTestResults, isProcessing }) => (
   <aside className="bg-[#111111]/80 p-4 rounded-lg border border-gray-700 h-full flex flex-col">
     <div className="mb-4">
-      <h2 className="text-xl font-semibold text-white mb-2">SELF-TEST</h2>
+      <h2 className="text-xl font-semibold text-white mb-2 font-mono">CALIBRATION</h2>
       <div className="space-y-2">
         <TestButton 
-          label="Check DAQ (Dead Air)"
-          onClick={() => onSelfTest('daq')}
-          status={selfTestResults.daq}
+          label="CFDI (Confidence)"
+          onClick={() => onSelfTest('cfdi')}
+          status={selfTestResults.cfdi}
           disabled={isProcessing}
         />
         <TestButton 
-          label="Check CPM (Pacing)"
-          onClick={() => onSelfTest('cpm')}
-          status={selfTestResults.cpm}
+          label="SSI (Saponification)"
+          onClick={() => onSelfTest('ssi')}
+          status={selfTestResults.ssi}
           disabled={isProcessing}
         />
         <TestButton 
-          label="Verify LUFS (Audio)"
-          onClick={() => onSelfTest('lufs')}
-          status={selfTestResults.lufs}
+          label="DRD (Defect Deficit)"
+          onClick={() => onSelfTest('drd')}
+          status={selfTestResults.drd}
           disabled={isProcessing}
         />
       </div>
     </div>
     
     <div className="flex-grow flex flex-col">
-      <h2 className="text-xl font-semibold text-white mb-2">REFLEXIVE CHECK</h2>
-      <div className="flex-grow bg-black/50 p-3 rounded-md text-sm font-mono text-gray-300 overflow-y-auto min-h-[150px]">
-        {reflexiveCheck ? reflexiveCheck : <span className="text-gray-500">Awaiting final critique...</span>}
+      <h2 className="text-xl font-semibold text-white mb-2 font-mono">EPISTEMIC ESCROW</h2>
+      <div className="flex-grow bg-black/50 p-3 rounded-md text-sm font-mono text-gray-300 overflow-y-auto min-h-[150px] border border-gray-800">
+        {reflexiveCheck ? reflexiveCheck : <span className="text-gray-500">Awaiting extrusion...</span>}
       </div>
     </div>
   </aside>

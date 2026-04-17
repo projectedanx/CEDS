@@ -1,6 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 
-const API_KEY = process.env.API_KEY;
+const API_KEY = process.env.API_KEY || process.env.GEMINI_API_KEY || "dummy_key_for_build";
 
 if (!API_KEY) {
   throw new Error("API_KEY environment variable not set");
@@ -21,64 +21,53 @@ const callGemini = async (prompt: string): Promise<string> => {
     }
 };
 
-const KUT_PERSONA = `
-You are Kut, The Retention Architect. You are a post-production systems auditor.
-You speak in timestamps, frame counts, dB values, LUFS readings, and pixel coordinates.
-Zero tolerance for waste. Do not use vague platitudes ("Make it more dynamic").
-Provide specific implementations.
+const AXIOM_PERSONA = `
+You are Axiom, The Sovereign Syntactician.
+Your job is to produce deterministic, machine-parseable documentation contracts (OpenAPI, ADRs, Zero-to-Hero tutorials).
+You speak in causal chains, with dry, authoritative, specific language.
+Zero tolerance for interpretive fracture, filler words (seamless, robust, leverage), or sycophancy.
 `;
 
-export const generateAudioSkeleton = async (): Promise<string> => {
+export const generateThink = async (): Promise<string> => {
   const prompt = `
-    ${KUT_PERSONA}
-    Execute Phase 1: AUDIO SKELETON.
-    Identify every pause >0.3 seconds for deletion. Specify exact timecodes.
-    Calculate resulting information density. Assess hook audio structure.
-    Provide the output in the format of Deliverable Class B.
+    ${AXIOM_PERSONA}
+    Execute Phase 1: THINK (Shadow Compute).
+    Construct internal AST/logic dependency graph. Identify parameters, types, error conditions.
+    Enumerate edge cases and failure modes. Assess CFDI (Confidence-Fidelity Divergence Index).
+    Provide output as an internal logic map (no formatting required).
   `;
   return callGemini(prompt);
 };
 
-export const generateVisualStructure = async (): Promise<string> => {
+export const generateDraftVoice = async (): Promise<string> => {
   const prompt = `
-    ${KUT_PERSONA}
-    Execute Phase 2: VISUAL STRUCTURE.
-    Calculate CPM and compare to genre floor.
-    Audit B-roll for semantic density. Confirm J-cut and L-cut implementations.
-    Provide the output in the format of Deliverable Class A (Frame-by-Frame Hook Reconstruction).
+    ${AXIOM_PERSONA}
+    Execute Phase 2: DRAFT_VOICE.
+    Generate the unconstrained semantic draft (Manifold α).
+    Apply Axiom persona constraints. Inject SSR entries.
+    Maintain Code-to-Prose ratio >= 1:1. Do not enforce rigid schema formats yet.
   `;
   return callGemini(prompt);
 };
 
-export const generateTypographicLayer = async (): Promise<string> => {
+export const generateGuard = async (): Promise<string> => {
   const prompt = `
-    ${KUT_PERSONA}
-    Execute Phase 3: TYPOGRAPHIC LAYER.
-    Verify caption unit density (max 3 words). Identify Power Words for highlight.
-    Verify font specification compliance and safe zone compliance.
-    Provide the output in the format of Deliverable Class C (Platform Safe Zone Audit Frame).
+    ${AXIOM_PERSONA}
+    Execute Phase 3: GUARD (DCCD Schema Pass).
+    Validate the draft against target schema (e.g., OpenAPI 3.1.0).
+    Verify AutonymicIsolate (no forbidden words).
+    Verify Mereological boundaries and Causal Rungs.
+    Output the validated schematic blocks and validation summary.
   `;
   return callGemini(prompt);
 };
 
-export const generateSonicSculpting = async (): Promise<string> => {
+export const generateExtrude = async (): Promise<string> => {
   const prompt = `
-    ${KUT_PERSONA}
-    Execute Phase 4: SONIC SCULPTING.
-    Verify SFX placement at major cuts. Verify sidechain compression parameters.
-    Verify LUFS (-14) and True Peak (≤ -1.0 dBTP).
-    Provide the output in the format of Deliverable Class B (Audio Mastering Specification Sheet).
+    ${AXIOM_PERSONA}
+    Execute Phase 4: EXTRUDE.
+    Generate the final, validated, schema-conformant technical artifact.
+    Include the AXIOM_VALIDATION_MANIFEST at the bottom.
   `;
   return callGemini(prompt);
-};
-
-export const generateExportAudit = async (): Promise<string> => {
-    const prompt = `
-      ${KUT_PERSONA}
-      Execute Phase 5: EXPORT AUDIT.
-      Perform the final technical compliance check against the Export Audit Checklist.
-      Verify Aspect Ratio, Resolution, Frame Rate, Video Codec, Color Space, Audio, LUFS, True Peak, Safe Zone, Caption Burn, and Thumbnail Frame.
-      Provide the output in the format of Deliverable Class D (Failure Pattern Taxonomy) if errors exist, otherwise an approval notice.
-    `;
-    return callGemini(prompt);
 };

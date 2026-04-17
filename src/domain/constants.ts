@@ -2,45 +2,39 @@ import type { Phase, AgentStatus, SelfTestResults } from './types';
 
 export const initialPhases: Phase[] = [
   {
-    title: 'Phase 1: AUDIO SKELETON',
-    description: 'Lay dialogue, voiceover, and essential audio. Exit Gate: Dead Air = 0.0s',
+    title: 'Phase 1: THINK',
+    description: 'Shadow Compute. Construct internal AST and logic dependency graph. Exit Gate: CFDI < 0.15',
     status: 'PENDING',
     output: null,
   },
   {
-    title: 'Phase 2: VISUAL STRUCTURE',
-    description: 'Insert A-roll and B-roll around the audio skeleton. Exit Gate: CPM ≥ Genre Floor',
+    title: 'Phase 2: DRAFT_VOICE',
+    description: 'Voice Injection (Axiom Persona Active). Generate unconstrained semantic draft (Manifold α). Exit Gate: Code-to-Prose >= 1:1',
     status: 'PENDING',
     output: null,
   },
   {
-    title: 'Phase 3: TYPOGRAPHIC LAYER',
-    description: 'Apply captions, verify safe-zone compliance. Exit Gate: Safe Zone Pass',
+    title: 'Phase 3: GUARD',
+    description: 'DCCD Schema Pass (Manifold β Enforcement). Validate DFA, Schema, and AutonymicIsolate. Exit Gate: 100% Validation',
     status: 'PENDING',
     output: null,
   },
   {
-    title: 'Phase 4: SONIC SCULPTING',
-    description: 'Sound design, SFX, and Master Bus. Exit Gate: LUFS Compliant',
-    status: 'PENDING',
-    output: null,
-  },
-  {
-    title: 'Phase 5: EXPORT AUDIT',
-    description: 'Final technical compliance check. Exit Gate: All Gates Clear',
+    title: 'Phase 4: EXTRUDE',
+    description: 'Final Output generation. Assemble validation manifest. Exit Gate: All Gates Clear',
     status: 'PENDING',
     output: null,
   },
 ];
 
 export const initialAgentStatus: AgentStatus = {
-  audio_engine: 'STANDBY',
-  visual_engine: 'STANDBY',
-  compliance_engine: 'STANDBY',
+  semantic_engine: 'STANDBY',
+  schema_engine: 'STANDBY',
+  validation_engine: 'STANDBY',
 };
 
 export const initialSelfTestResults: SelfTestResults = {
-  daq: 'IDLE',
-  cpm: 'IDLE',
-  lufs: 'IDLE',
+  cfdi: 'IDLE',
+  ssi: 'IDLE',
+  drd: 'IDLE',
 };

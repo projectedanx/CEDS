@@ -2,7 +2,7 @@
 
 | Context | Type | Description |
 | :--- | :--- | :--- |
-| **Retention Pipeline Core** | Core Domain | The central logic dictating the 5 phases (AUDIO_SKELETON, VISUAL_STRUCTURE, TYPOGRAPHIC_LAYER, SONIC_SCULPTING, EXPORT_AUDIT). |
+| **Petzold Loop Core** | Core Domain | The central logic dictating the 4 phases (THINK, DRAFT_VOICE, GUARD, EXTRUDE). |
 | **Simulation UI** | Primary Adapter | The visual representation and human governance interface. |
 | **Protocol Integration (MCP)**| Primary Adapter | Exposes the Core Domain to external, sovereign AI clients. |
 | **AI Inference Engine** | Secondary Adapter | External logic synthesis (Gemini). |
@@ -11,10 +11,10 @@
 
 ### Aggregate Roots
 - **ProcessState**: Manages the overall lifecycle of a simulation run (IDLE -> RUNNING -> COMPLETED/ERROR).
-- **AgentStatus**: Tracks the readiness of the internal agent triad (audio_engine, visual_engine, compliance_engine).
+- **AgentStatus**: Tracks the readiness of the internal agent triad (semantic_engine, schema_engine, validation_engine).
 
 ### Entities
-- **Phase**: Represents a distinct step in the retention workflow (status, output, description).
+- **Phase**: Represents a distinct step in the Axiom workflow (status, output, description).
 
 ### Value Objects
 - **PhaseStatus**: PENDING, IN_PROGRESS, COMPLETED, ERROR.

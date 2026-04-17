@@ -3,11 +3,11 @@
 ## Context (Level 1)
 ```mermaid
 C4Context
-  title System Context diagram for The Retention Architect Simulator
+  title System Context diagram for Axiom Simulator
 
-  Person(user, "Post-Production Editor", "A creator or editor governed by the Retention Pipeline.")
-  System(cxl, "Retention Architect Simulator", "Provides deterministic post-production workflow auditing.")
-  System_Ext(gemini, "Gemini AI API", "Provides LLM reasoning for the Retention Pipeline.")
+  Person(user, "Documentation Architect", "A creator or editor governed by the Petzold Loop.")
+  System(cxl, "Axiom Simulator", "Provides deterministic documentation synthesis auditing.")
+  System_Ext(gemini, "Gemini AI API", "Provides LLM reasoning for the Petzold Loop.")
 
   Rel(user, cxl, "Governs & Observes", "HTTPS")
   Rel(cxl, gemini, "Queries for Synthesis", "HTTPS/API")
@@ -16,11 +16,11 @@ C4Context
 ## Container (Level 2)
 ```mermaid
 C4Container
-  title Container diagram for Retention Architect Simulator
+  title Container diagram for Axiom Simulator
 
-  Person(user, "Post-Production Editor", "Governs the simulation")
+  Person(user, "Documentation Architect", "Governs the simulation")
 
-  System_Boundary(cxl, "Retention Architect Simulator") {
+  System_Boundary(cxl, "Axiom Simulator") {
     Container(ui, "React UI", "React/Vite", "Browser-based interface for visualizing the pipeline.")
     Container(mcp, "MCP Server", "Node.js", "Model Context Protocol server for exposing logic to external AI systems.")
     Container(domain, "Core Domain", "TypeScript", "Pure business logic, phase definitions, and invariant calculations.")
@@ -41,9 +41,9 @@ C4Container
 ## Component (Level 3)
 ```mermaid
 C4Component
-  title Component diagram for Retention Architect Simulator (Hexagonal Architecture)
+  title Component diagram for Axiom Simulator (Hexagonal Architecture)
 
-  Container_Boundary(cxl, "Retention Architect Simulator") {
+  Container_Boundary(cxl, "Axiom Simulator") {
     Component(ui_adapter, "UI Adapter", "React", "Primary Adapter: React components (App, ControlPanel, etc.)")
     Component(mcp_adapter, "MCP Adapter", "TypeScript", "Primary Adapter: Expresses domain through MCP Tool schema")
 
