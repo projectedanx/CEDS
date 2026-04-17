@@ -16,9 +16,9 @@ const TestButton: React.FC<{
 }> = ({ label, onClick, status, disabled }) => {
   const baseClasses = "w-full text-left p-2 rounded-md font-mono text-sm transition-all duration-200";
   const statusClasses = {
-    IDLE: "bg-gray-700 hover:bg-[#00FF41]/30 text-gray-300 border border-transparent hover:border-[#00FF41]",
-    CHECKING: "bg-[#00FF41]/20 text-[#00FF41] border border-[#00FF41] animate-pulse",
-    PASS: "bg-[#00FF41] text-black font-bold",
+    IDLE: "bg-gray-700 hover:bg-[#C9A84C]/30 text-gray-300 border border-transparent hover:border-[#C9A84C]",
+    CHECKING: "bg-[#C9A84C]/20 text-[#C9A84C] border border-[#C9A84C] animate-pulse",
+    PASS: "bg-[#C9A84C] text-black font-bold",
     FAIL: "bg-red-600 text-white font-bold"
   };
   const statusText = {
@@ -44,21 +44,21 @@ export const MonitorPanel: React.FC<MonitorPanelProps> = ({ reflexiveCheck, onSe
       <h2 className="text-xl font-semibold text-white mb-2 font-mono">CALIBRATION</h2>
       <div className="space-y-2">
         <TestButton 
+          label="VMS (Voice Match)"
+          onClick={() => onSelfTest('vms')}
+          status={selfTestResults.vms}
+          disabled={isProcessing}
+        />
+        <TestButton 
           label="CFDI (Confidence)"
           onClick={() => onSelfTest('cfdi')}
           status={selfTestResults.cfdi}
           disabled={isProcessing}
         />
         <TestButton 
-          label="SSI (Saponification)"
-          onClick={() => onSelfTest('ssi')}
-          status={selfTestResults.ssi}
-          disabled={isProcessing}
-        />
-        <TestButton 
-          label="DRD (Defect Deficit)"
-          onClick={() => onSelfTest('drd')}
-          status={selfTestResults.drd}
+          label="Bypass (No Jargon)"
+          onClick={() => onSelfTest('bypass')}
+          status={selfTestResults.bypass}
           disabled={isProcessing}
         />
       </div>
