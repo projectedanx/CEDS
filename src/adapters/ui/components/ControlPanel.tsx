@@ -5,7 +5,7 @@ const StatusIndicator: React.FC<{ status: AgentState }> = ({ status }) => {
   const statusClasses = {
     STANDBY: 'bg-gray-500',
     READY: 'bg-green-500 animate-pulse',
-    ACTIVE: 'bg-cyan-500 animate-spin',
+    ACTIVE: 'bg-[#FFE600] animate-spin',
     ERROR: 'bg-red-500',
   };
   const statusText = {
@@ -24,36 +24,35 @@ const StatusIndicator: React.FC<{ status: AgentState }> = ({ status }) => {
 
 const InfoBlock: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <div className="mb-4">
-    <h3 className="font-bold text-cyan-400 border-b border-cyan-500/30 pb-1 mb-2">{title}</h3>
+    <h3 className="font-bold text-[#FF2A00] border-b border-[#FF2A00]/30 pb-1 mb-2">{title}</h3>
     <div className="text-sm text-gray-300 space-y-1 font-mono">{children}</div>
   </div>
 );
 
 export const ControlPanel: React.FC<{ agentStatus: AgentStatus }> = ({ agentStatus }) => (
-  <aside className="bg-gray-800/50 p-4 rounded-lg border border-gray-700 h-full">
+  <aside className="bg-[#111111]/80 p-4 rounded-lg border border-gray-700 h-full">
     <h2 className="text-xl font-semibold mb-4 text-white">CONTEXT</h2>
     
     <InfoBlock title="PERSONA">
-      <p>Epistemic Cartographer & Collaborative Ontology Weaver</p>
+      <p>KUT - Short-Form Video Post-Production Architect</p>
     </InfoBlock>
     
     <InfoBlock title="INVARIANTS">
-      <p>&gt; Measure: CFDI</p>
-      <p>&gt; Measure: BAI</p>
-      <p>&gt; Protocol: VPT Check</p>
+      <p>&gt; Metric-first. Feelings second.</p>
+      <p>&gt; Vague feedback is a bug.</p>
+      <p>&gt; Audio IS the timeline.</p>
     </InfoBlock>
     
-    <InfoBlock title="PRECONDITIONS">
-      <p>Agent Readiness Protocol</p>
+    <InfoBlock title="ENGINES">
       <div className="pl-4 mt-2 space-y-1">
-        <p>Planner: <StatusIndicator status={agentStatus.planner} /></p>
-        <p>Coder: <StatusIndicator status={agentStatus.coder} /></p>
-        <p>Auditor: <StatusIndicator status={agentStatus.auditor} /></p>
+        <p>Audio: <StatusIndicator status={agentStatus.audio_engine} /></p>
+        <p>Visual: <StatusIndicator status={agentStatus.visual_engine} /></p>
+        <p>Compliance: <StatusIndicator status={agentStatus.compliance_engine} /></p>
       </div>
     </InfoBlock>
     
     <InfoBlock title="POSTCONDITIONS">
-      <p>&gt; Output: Dynamic Affordance Sync Ledger (DASL)</p>
+      <p>&gt; Output: Technical Deliverables (A, B, C, D)</p>
     </InfoBlock>
   </aside>
 );

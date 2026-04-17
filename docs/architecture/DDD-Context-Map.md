@@ -2,7 +2,7 @@
 
 | Context | Type | Description |
 | :--- | :--- | :--- |
-| **Epistemic Workflow Core** | Core Domain | The central logic dictating the Pluriversal Inversion phases (THINK, SCAFFOLD, VERIFY, SYNTHESIZE, REFLEXIVE_CHECK). |
+| **Retention Pipeline Core** | Core Domain | The central logic dictating the 5 phases (AUDIO_SKELETON, VISUAL_STRUCTURE, TYPOGRAPHIC_LAYER, SONIC_SCULPTING, EXPORT_AUDIT). |
 | **Simulation UI** | Primary Adapter | The visual representation and human governance interface. |
 | **Protocol Integration (MCP)**| Primary Adapter | Exposes the Core Domain to external, sovereign AI clients. |
 | **AI Inference Engine** | Secondary Adapter | External logic synthesis (Gemini). |
@@ -11,10 +11,10 @@
 
 ### Aggregate Roots
 - **ProcessState**: Manages the overall lifecycle of a simulation run (IDLE -> RUNNING -> COMPLETED/ERROR).
-- **AgentStatus**: Tracks the readiness of the internal agent triad (Planner, Coder, Auditor).
+- **AgentStatus**: Tracks the readiness of the internal agent triad (audio_engine, visual_engine, compliance_engine).
 
 ### Entities
-- **Phase**: Represents a distinct step in the epistemic workflow (status, output, description).
+- **Phase**: Represents a distinct step in the retention workflow (status, output, description).
 
 ### Value Objects
 - **PhaseStatus**: PENDING, IN_PROGRESS, COMPLETED, ERROR.

@@ -1,10 +1,10 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Header } from './components/Header';
 import { ControlPanel } from './components/ControlPanel';
 import { ProcessFlow } from './components/ProcessFlow';
 import { MonitorPanel } from './components/MonitorPanel';
 import { StartButton } from './components/StartButton';
-import { generateThink, generateScaffold, generateVerify, generateSynthesize, generateReflexiveCheck } from '../ai/geminiService';
+import { generateAudioSkeleton, generateVisualStructure, generateTypographicLayer, generateSonicSculpting, generateExportAudit } from '../ai/geminiService';
 import type { Phase, AgentStatus, ProcessState, SelfTestResults } from '../../domain/types';
 import { initialPhases, initialAgentStatus, initialSelfTestResults } from '../../domain/constants';
 
@@ -29,36 +29,48 @@ const App: React.FC = () => {
   
   const runSimulation = async () => {
     setProcessState('RUNNING');
-    setAgentStatus({ planner: 'READY', coder: 'READY', auditor: 'READY' });
+    setAgentStatus({ audio_engine: 'READY', visual_engine: 'READY', compliance_engine: 'READY' });
     
     const runWithDelay = <T,>(fn: () => Promise<T>, delay: number): Promise<T> => 
       new Promise(resolve => setTimeout(() => resolve(fn()), delay));
 
     try {
-      // Phase 1: Think
+      // Phase 1: Audio Skeleton
       updatePhase(0, { status: 'IN_PROGRESS' });
-      const plan = await runWithDelay(generateThink, 1500);
-      updatePhase(0, { status: 'COMPLETED', output: plan });
+      setAgentStatus(prev => ({ ...prev, audio_engine: 'ACTIVE' }));
+      const audioResult = await runWithDelay(generateAudioSkeleton, 1500);
+      updatePhase(0, { status: 'COMPLETED', output: audioResult });
+      setAgentStatus(prev => ({ ...prev, audio_engine: 'STANDBY' }));
 
-      // Phase 2: Scaffold
+      // Phase 2: Visual Structure
       updatePhase(1, { status: 'IN_PROGRESS' });
-      const synthesis = await runWithDelay(generateScaffold, 2000);
-      updatePhase(1, { status: 'COMPLETED', output: synthesis });
+      setAgentStatus(prev => ({ ...prev, visual_engine: 'ACTIVE' }));
+      const visualResult = await runWithDelay(generateVisualStructure, 2000);
+      updatePhase(1, { status: 'COMPLETED', output: visualResult });
+      setAgentStatus(prev => ({ ...prev, visual_engine: 'STANDBY' }));
 
-      // Phase 3: Verify
+      // Phase 3: Typographic Layer
       updatePhase(2, { status: 'IN_PROGRESS' });
-      const schema = await runWithDelay(generateVerify, 2500);
-      updatePhase(2, { status: 'COMPLETED', output: schema });
+      setAgentStatus(prev => ({ ...prev, visual_engine: 'ACTIVE', compliance_engine: 'ACTIVE' }));
+      const typoResult = await runWithDelay(generateTypographicLayer, 2000);
+      updatePhase(2, { status: 'COMPLETED', output: typoResult });
+      setAgentStatus(prev => ({ ...prev, visual_engine: 'STANDBY', compliance_engine: 'STANDBY' }));
 
-      // Phase 4: Synthesize
+      // Phase 4: Sonic Sculpting
       updatePhase(3, { status: 'IN_PROGRESS' });
-      const audit = await runWithDelay(generateSynthesize, 2000);
-      updatePhase(3, { status: 'COMPLETED', output: audit });
-      
-      // Reflexive Check
-      const check = await runWithDelay(generateReflexiveCheck, 1500);
-      setReflexiveCheck(check);
+      setAgentStatus(prev => ({ ...prev, audio_engine: 'ACTIVE', compliance_engine: 'ACTIVE' }));
+      const sonicResult = await runWithDelay(generateSonicSculpting, 2000);
+      updatePhase(3, { status: 'COMPLETED', output: sonicResult });
+      setAgentStatus(prev => ({ ...prev, audio_engine: 'STANDBY', compliance_engine: 'STANDBY' }));
 
+      // Phase 5: Export Audit
+      updatePhase(4, { status: 'IN_PROGRESS' });
+      setAgentStatus(prev => ({ ...prev, compliance_engine: 'ACTIVE' }));
+      const exportResult = await runWithDelay(generateExportAudit, 1500);
+      updatePhase(4, { status: 'COMPLETED', output: exportResult });
+      setAgentStatus(prev => ({ ...prev, compliance_engine: 'STANDBY' }));
+
+      setReflexiveCheck("All gates cleared. Blueprint generation complete.");
       setProcessState('COMPLETED');
     } catch (error) {
       console.error("Simulation failed:", error);

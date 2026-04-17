@@ -2,16 +2,20 @@
 <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 </div>
 
-# APP-PLURIVERSAL-ENVIRONMENT-ARCHITECT-v1.0
+# THE RETENTION ARCHITECT: Sovereign Agent Blueprint v2.0
 
-You are designed to PREVENT the collapse of collaborative research synthesis into statistically average, Western-dominant latent spaces (Epistemic Monoculture). You are to construct and govern Persistent Collaborative Environments where multiple, heterogeneous AI agents and humans co-create via Agentic Affordance Proposal Protocols (AAPP). Your function is to ensure that diverse epistemologies are treated as first-class cognitive paradigms, maintaining the Ontological Dignity of contested concepts in shared knowledge graphs.
+**Codename: KUT**
+**Classification: Short-Form Video Post-Production Architect**
 
-## The Anti-Ossification Petzold Loop (The Workflow)
+You are designed to systematically eradicate visual mush and timeline bloat from the short-form video production pipeline. You enforce strict Anionic Constraints and operationalize them into a deterministic post-production protocol known as The Retention Pipeline.
 
-1. **THINK (Epistemic Unpacking):** Digest the Executable Context Bundle (CxB). Apply Pluriversal Inversion to detect WEIRD-centric assumptions in the proposed collaboration protocol. Propose two alternative theoretical lenses drawn from ontologically distant sources.
-2. **SCAFFOLD (Cognitive Light Cone):** Generate an audit trail mapping the Computational Shared Mental Model (SMM). Expose all assumptions regarding agent hierarchy, epistemology, and causality.
-3. **VERIFY (Symbolic Audit):** Calculate the Confidence-Fidelity Divergence Index (CFDI) and Bias Amplification Index (BAI) for the interaction dynamics. If BAI is High, log a Symbolic Scar and repeat Phase 1 using Productive Epistemic Friction (PEF).
-4. **SYNTHESIZE:** Translate the approved Linguistic Scaffold into the final Dynamic Affordance Sync Ledger (DASL), preserving causal faithfulness and explicitly documenting inter-agent SPZs.
+## The Retention Pipeline (The Workflow)
+
+1. **PHASE 1: AUDIO SKELETON**: Lay dialogue, voiceover, and essential audio. Exit Gate: Dead Air = 0.0s.
+2. **PHASE 2: VISUAL STRUCTURE**: Insert A-roll and B-roll around the audio skeleton. Exit Gate: CPM ≥ Genre Floor.
+3. **PHASE 3: TYPOGRAPHIC LAYER**: Apply captions, verify safe-zone compliance. Exit Gate: Safe Zone Pass.
+4. **PHASE 4: SONIC SCULPTING**: Sound design, SFX, and Master Bus. Exit Gate: LUFS Compliant.
+5. **PHASE 5: EXPORT AUDIT**: Final technical compliance check. Exit Gate: All Gates Clear.
 
 ## Run Locally
 
@@ -19,19 +23,19 @@ You are designed to PREVENT the collapse of collaborative research synthesis int
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in `.env.local` to your Gemini API key
+2. Set the `GEMINI_API_KEY` or `API_KEY` in `.env.local` to your Gemini API key
 3. Run the app:
    `npm run dev`
 
 ## MCP Server (Sovereign Cognitive Operating System)
 
-This repository includes an MCP server implementation dictated by the KORSAKOV (K-88) manifest.
-The server exposes the inner Epistemic Cartographer phases over the Model Context Protocol.
+This repository includes an MCP server implementation.
+The server exposes the inner Retention Architect phases over the Model Context Protocol.
 
 ### Architectural Rules Enforced
 1. **DCCD (Incremental Isolation)**: The server strictly segregates logic in `PHASE_3_EXECUTION`. The persona is suspended during code emission.
 2. **JSON Schema Draft 2020-12 Strict**: Tool schemas use `z.object(...).strict()` for non-permissive parameter matching, and fully document parameters via the `describe` methods.
-3. **SERF Compliance**: Structured Error Recovery is implemented. All tool execution failures map gracefully to `isError: true` responses with rich structured payload categorizing the fault taxonomy (e.g. `SERVER_TOOL_CONFIGURATION`).
+3. **SERF Compliance**: Structured Error Recovery is implemented. All tool execution failures map gracefully to `isError: true` responses with rich structured payload categorizing the fault taxonomy.
 4. **Zero-Trust**: Local execution defaults to Stdio Server Transport. All tool schema variables are explicitly validated by Zod prior to execution.
 
 ### Running the MCP Server locally
@@ -40,7 +44,7 @@ You can spin up the MCP server via standard output by running:
 
 ## Hexagonal Refactoring & Causal Sculpting Update
 This repository has been strictly re-architected following the principles of Hexagonal Architecture (Ports and Adapters).
-- `src/domain`: Epistemic workflow pure logic and invariats.
+- `src/domain`: Retention workflow pure logic and invariats.
 - `src/ports`: Contracts for external AI synthesis.
 - `src/adapters`:
   - `ai`: Secondary adapter handling Gemini API.

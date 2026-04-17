@@ -8,7 +8,7 @@ const StatusIcon: React.FC<{ status: Phase['status'] }> = ({ status }) => {
     case 'PENDING':
       return <ClockIcon className="w-6 h-6 text-gray-500" />;
     case 'IN_PROGRESS':
-      return <CogIcon className="w-6 h-6 text-cyan-400 animate-spin" />;
+      return <CogIcon className="w-6 h-6 text-[#FF2A00] animate-spin" />;
     case 'COMPLETED':
       return <CheckCircleIcon className="w-6 h-6 text-green-400" />;
     case 'ERROR':
@@ -21,7 +21,7 @@ const StatusIcon: React.FC<{ status: Phase['status'] }> = ({ status }) => {
 export const PhaseCard: React.FC<{ phase: Phase }> = ({ phase }) => {
   const cardBorderColor = {
     PENDING: 'border-gray-700',
-    IN_PROGRESS: 'border-cyan-500',
+    IN_PROGRESS: 'border-[#FF2A00]',
     COMPLETED: 'border-green-500',
     ERROR: 'border-red-500'
   }
@@ -39,7 +39,7 @@ export const PhaseCard: React.FC<{ phase: Phase }> = ({ phase }) => {
       </div>
       {phase.output && (
         <div className="mt-4 p-3 bg-black/50 rounded-md">
-          <h4 className="text-sm font-semibold text-cyan-300 mb-2">OUTPUT:</h4>
+          <h4 className="text-sm font-semibold text-[#FFE600] mb-2">OUTPUT:</h4>
           <pre className="text-xs font-mono whitespace-pre-wrap text-gray-300 overflow-x-auto">
             <code>{phase.output}</code>
           </pre>
