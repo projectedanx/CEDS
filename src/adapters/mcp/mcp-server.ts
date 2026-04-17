@@ -5,51 +5,48 @@ process.env.API_KEY = process.env.API_KEY || process.env.GEMINI_API_KEY || "dumm
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { generateAudioSkeleton, generateVisualStructure, generateTypographicLayer, generateSonicSculpting, generateExportAudit } from "../ai/geminiService.js";
+import { generateThink, generateDraftVoice, generateGuard, generateExtrude } from "../ai/geminiService.js";
 
 const server = new McpServer({
-  name: "korsakov-scos-server",
+  name: "axiom-scos-server",
   version: "2026.4.12",
 });
 
 // KORSAKOV: PHASE_3_EXECUTION. Persona suspended. Type-system active.
 // 6-component rubric: Purpose✓ Guidelines✓ Limitations✓ Params✓ Length✓
 server.registerTool(
-  "execute_retention_phase",
+  "execute_petzold_phase",
   {
-    title: "Execute Retention Phase",
+    title: "Execute Petzold Loop Phase",
     description: [
-      "PURPOSE: Executes a designated phase of The Retention Pipeline",
-      "(AUDIO_SKELETON, VISUAL_STRUCTURE, TYPOGRAPHIC_LAYER, SONIC_SCULPTING, EXPORT_AUDIT) using Gemini 2.5 Pro.",
-      "GUIDELINES: Invoke when the agent needs to transition through the retention workflow.",
+      "PURPOSE: Executes a designated phase of the Axiom Petzold Loop",
+      "(THINK, DRAFT_VOICE, GUARD, EXTRUDE) using Gemini 2.5 Pro.",
+      "GUIDELINES: Invoke when the agent needs to transition through the documentation synthesis workflow.",
       "LIMITATIONS: phase must be one of the explicitly enumerated values.",
       "Synchronous execution may take up to several seconds.",
-      "PARAMETERS: phase - Valid retention phase identifier.",
+      "PARAMETERS: phase - Valid Petzold loop phase identifier.",
     ].join(" "),
     inputSchema: z.object({
       phase: z
-        .enum(["AUDIO_SKELETON", "VISUAL_STRUCTURE", "TYPOGRAPHIC_LAYER", "SONIC_SCULPTING", "EXPORT_AUDIT"])
-        .describe("Valid retention phase identifier to execute."),
+        .enum(["THINK", "DRAFT_VOICE", "GUARD", "EXTRUDE"])
+        .describe("Valid Petzold loop phase identifier to execute."),
     }).strict(),
   },
   async ({ phase }) => {
     try {
       let result = "";
       switch (phase) {
-        case "AUDIO_SKELETON":
-          result = await generateAudioSkeleton();
+        case "THINK":
+          result = await generateThink();
           break;
-        case "VISUAL_STRUCTURE":
-          result = await generateVisualStructure();
+        case "DRAFT_VOICE":
+          result = await generateDraftVoice();
           break;
-        case "TYPOGRAPHIC_LAYER":
-          result = await generateTypographicLayer();
+        case "GUARD":
+          result = await generateGuard();
           break;
-        case "SONIC_SCULPTING":
-          result = await generateSonicSculpting();
-          break;
-        case "EXPORT_AUDIT":
-          result = await generateExportAudit();
+        case "EXTRUDE":
+          result = await generateExtrude();
           break;
         default:
           return {
@@ -96,10 +93,10 @@ server.registerTool(
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  process.stderr.write("KORSAKOV: stdio transport active. MCP 2025-11-25.\n");
+  process.stderr.write("AXIOM: stdio transport active. MCP 2025-11-25.\n");
 }
 
 main().catch((err) => {
-  process.stderr.write(`KORSAKOV: Fatal — ${err.message}\n`);
+  process.stderr.write(`AXIOM: Fatal — ${err.message}\n`);
   process.exit(1);
 });

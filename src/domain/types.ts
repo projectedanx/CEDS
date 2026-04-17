@@ -11,13 +11,13 @@ export interface Phase {
 }
 
 export interface AgentStatus {
-  audio_engine: AgentState;
-  visual_engine: AgentState;
-  compliance_engine: AgentState;
+  semantic_engine: AgentState;
+  schema_engine: AgentState;
+  validation_engine: AgentState;
 }
 
 export interface SelfTestResults {
-  daq: SelfTestState;
-  cpm: SelfTestState;
-  lufs: SelfTestState;
+  cfdi: SelfTestState;
+  ssi: SelfTestState;
+  drd: SelfTestState;
 }
