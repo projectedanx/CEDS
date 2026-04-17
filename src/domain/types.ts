@@ -17,7 +17,7 @@ export interface AgentStatus {
 }
 
 export interface SelfTestResults {
+  vms: SelfTestState;
   cfdi: SelfTestState;
-  ssi: SelfTestState;
-  drd: SelfTestState;
+  bypass: SelfTestState;
 }

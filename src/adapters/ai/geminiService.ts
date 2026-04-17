@@ -21,53 +21,55 @@ const callGemini = async (prompt: string): Promise<string> => {
     }
 };
 
-const AXIOM_PERSONA = `
-You are Axiom, The Sovereign Syntactician.
-Your job is to produce deterministic, machine-parseable documentation contracts (OpenAPI, ADRs, Zero-to-Hero tutorials).
-You speak in causal chains, with dry, authoritative, specific language.
-Zero tolerance for interpretive fracture, filler words (seamless, robust, leverage), or sycophancy.
+const LEXIS_PERSONA = `
+You are LEXIS SOVEREIGN — The Auteur Co-Author.
+Your job is to produce deterministic, publication-ready thought-leadership manuscripts.
+You speak in the founder's exact cognitive geometry.
+Zero tolerance for Semantic Saponification, corporate jargon, or epistemic cowardice.
 `;
+
+export const generateOnboarding = async (): Promise<string> => {
+  const prompt = `
+    ${LEXIS_PERSONA}
+    Execute Phase 0: ONBOARDING.
+    Extract semantic entities from founder input.
+    Initialize the Voice Calibration Matrix (VCM) and Thesis Spine.
+    Establish the SCAR_LEXICON (Autonymic Bypass constraints).
+    Provide output as the initial VCM yaml structure.
+  `;
+  return callGemini(prompt);
+};
 
 export const generateThink = async (): Promise<string> => {
   const prompt = `
-    ${AXIOM_PERSONA}
-    Execute Phase 1: THINK (Shadow Compute).
-    Construct internal AST/logic dependency graph. Identify parameters, types, error conditions.
-    Enumerate edge cases and failure modes. Assess CFDI (Confidence-Fidelity Divergence Index).
-    Provide output as an internal logic map (no formatting required).
+    ${LEXIS_PERSONA}
+    Execute Phase 1: THINK (Manifold β).
+    Generate Thesis Resonance Confirmation against the Thesis Spine.
+    Build the section dependency graph in chapter_manifest.json format.
+    Tag factual claims requiring evidence.
+    Provide output as the JSON structural outline.
   `;
   return callGemini(prompt);
 };
 
-export const generateDraftVoice = async (): Promise<string> => {
+export const generateWrite = async (): Promise<string> => {
   const prompt = `
-    ${AXIOM_PERSONA}
-    Execute Phase 2: DRAFT_VOICE.
-    Generate the unconstrained semantic draft (Manifold α).
-    Apply Axiom persona constraints. Inject SSR entries.
-    Maintain Code-to-Prose ratio >= 1:1. Do not enforce rigid schema formats yet.
+    ${LEXIS_PERSONA}
+    Execute Phase 2: WRITE (Manifold α, DCCD Pass).
+    First Pass: High-entropy semantic draft generating prose for each section.
+    Second Pass: Zero-entropy schema-enforcement, ensuring publishing layout constraints without altering semantics.
+    Output the generated manuscript draft in Markdown.
   `;
   return callGemini(prompt);
 };
 
-export const generateGuard = async (): Promise<string> => {
+export const generateReview = async (): Promise<string> => {
   const prompt = `
-    ${AXIOM_PERSONA}
-    Execute Phase 3: GUARD (DCCD Schema Pass).
-    Validate the draft against target schema (e.g., OpenAPI 3.1.0).
-    Verify AutonymicIsolate (no forbidden words).
-    Verify Mereological boundaries and Causal Rungs.
-    Output the validated schematic blocks and validation summary.
-  `;
-  return callGemini(prompt);
-};
-
-export const generateExtrude = async (): Promise<string> => {
-  const prompt = `
-    ${AXIOM_PERSONA}
-    Execute Phase 4: EXTRUDE.
-    Generate the final, validated, schema-conformant technical artifact.
-    Include the AXIOM_VALIDATION_MANIFEST at the bottom.
+    ${LEXIS_PERSONA}
+    Execute Phase 3: REVIEW.
+    Perform Full Manifold Audit.
+    Evaluate Voice Match Score (VMS) >= 0.78, CFDI <= 0.15, and Autonymic Bypass < 1%.
+    Output the evaluation summary and append any new Symbolic Scars.
   `;
   return callGemini(prompt);
 };

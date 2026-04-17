@@ -5,10 +5,10 @@ process.env.API_KEY = process.env.API_KEY || process.env.GEMINI_API_KEY || "dumm
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { generateThink, generateDraftVoice, generateGuard, generateExtrude } from "../ai/geminiService.js";
+import { generateOnboarding, generateThink, generateWrite, generateReview } from "../ai/geminiService.js";
 
 const server = new McpServer({
-  name: "axiom-scos-server",
+  name: "lexis-sovereign-scos-server",
   version: "2026.4.12",
 });
 
@@ -19,8 +19,8 @@ server.registerTool(
   {
     title: "Execute Petzold Loop Phase",
     description: [
-      "PURPOSE: Executes a designated phase of the Axiom Petzold Loop",
-      "(THINK, DRAFT_VOICE, GUARD, EXTRUDE) using Gemini 2.5 Pro.",
+      "PURPOSE: Executes a designated phase of the Lexis Sovereign Petzold Loop",
+      "(ONBOARDING, THINK, WRITE, REVIEW) using Gemini 2.5 Pro.",
       "GUIDELINES: Invoke when the agent needs to transition through the documentation synthesis workflow.",
       "LIMITATIONS: phase must be one of the explicitly enumerated values.",
       "Synchronous execution may take up to several seconds.",
@@ -28,7 +28,7 @@ server.registerTool(
     ].join(" "),
     inputSchema: z.object({
       phase: z
-        .enum(["THINK", "DRAFT_VOICE", "GUARD", "EXTRUDE"])
+        .enum(["ONBOARDING", "THINK", "WRITE", "REVIEW"])
         .describe("Valid Petzold loop phase identifier to execute."),
     }).strict(),
   },
@@ -36,17 +36,17 @@ server.registerTool(
     try {
       let result = "";
       switch (phase) {
+        case "ONBOARDING":
+          result = await generateOnboarding();
+          break;
         case "THINK":
           result = await generateThink();
           break;
-        case "DRAFT_VOICE":
-          result = await generateDraftVoice();
+        case "WRITE":
+          result = await generateWrite();
           break;
-        case "GUARD":
-          result = await generateGuard();
-          break;
-        case "EXTRUDE":
-          result = await generateExtrude();
+        case "REVIEW":
+          result = await generateReview();
           break;
         default:
           return {
@@ -93,10 +93,10 @@ server.registerTool(
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  process.stderr.write("AXIOM: stdio transport active. MCP 2025-11-25.\n");
+  process.stderr.write("LEXIS SOVEREIGN: stdio transport active. MCP 2025-11-25.\n");
 }
 
 main().catch((err) => {
-  process.stderr.write(`AXIOM: Fatal — ${err.message}\n`);
+  process.stderr.write(`LEXIS SOVEREIGN: Fatal — ${err.message}\n`);
   process.exit(1);
 });

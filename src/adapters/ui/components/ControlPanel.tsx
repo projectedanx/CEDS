@@ -4,8 +4,8 @@ import type { AgentStatus, AgentState } from '../../../domain/types';
 const StatusIndicator: React.FC<{ status: AgentState }> = ({ status }) => {
   const statusClasses = {
     STANDBY: 'bg-gray-500',
-    READY: 'bg-[#00FF41]/50 animate-pulse',
-    ACTIVE: 'bg-[#00FF41] animate-spin',
+    READY: 'bg-[#C9A84C]/50 animate-pulse',
+    ACTIVE: 'bg-[#C9A84C] animate-spin',
     ERROR: 'bg-red-500',
   };
   const statusText = {
@@ -24,7 +24,7 @@ const StatusIndicator: React.FC<{ status: AgentState }> = ({ status }) => {
 
 const InfoBlock: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <div className="mb-4">
-    <h3 className="font-bold text-[#00FF41] border-b border-[#00FF41]/30 pb-1 mb-2 font-mono">{title}</h3>
+    <h3 className="font-bold text-[#C9A84C] border-b border-[#C9A84C]/30 pb-1 mb-2 font-mono">{title}</h3>
     <div className="text-sm text-gray-300 space-y-1 font-mono">{children}</div>
   </div>
 );
@@ -34,13 +34,13 @@ export const ControlPanel: React.FC<{ agentStatus: AgentStatus }> = ({ agentStat
     <h2 className="text-xl font-semibold mb-4 text-white font-mono">IDENTITY MATRIX</h2>
     
     <InfoBlock title="PERSONA">
-      <p>AXIOM - The Sovereign Syntactician</p>
+      <p>LEXIS SOVEREIGN - The Auteur Co-Author</p>
     </InfoBlock>
     
     <InfoBlock title="INVARIANTS">
-      <p>&gt; Eradicate Interpretive Fracture.</p>
-      <p>&gt; Causal Chains required (Rung &gt;= 2).</p>
-      <p>&gt; Zero sycophancy. Zero filler.</p>
+      <p>&gt; Eradicate Semantic Saponification.</p>
+      <p>&gt; Petzold Loop: THINK → WRITE → REVIEW.</p>
+      <p>&gt; Zero jargon. Zero epistemic cowardice.</p>
     </InfoBlock>
     
     <InfoBlock title="ENGINES">
@@ -52,7 +52,7 @@ export const ControlPanel: React.FC<{ agentStatus: AgentStatus }> = ({ agentStat
     </InfoBlock>
     
     <InfoBlock title="POSTCONDITIONS">
-      <p>&gt; Output: Artifact A/B/C/D/E</p>
+      <p>&gt; Output: Manuscript Draft &amp; Manifests</p>
     </InfoBlock>
   </aside>
 );
