@@ -11,13 +11,14 @@ export interface Phase {
 }
 
 export interface AgentStatus {
-  semantic_engine: AgentState;
-  schema_engine: AgentState;
+  lsc_engine: AgentState;
+  dccd_engine: AgentState;
   validation_engine: AgentState;
 }
 
 export interface SelfTestResults {
-  vms: SelfTestState;
+  miq: SelfTestState;
   cfdi: SelfTestState;
-  bypass: SelfTestState;
+  si: SelfTestState;
+  crs: SelfTestState;
 }

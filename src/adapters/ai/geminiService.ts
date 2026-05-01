@@ -21,55 +21,57 @@ const callGemini = async (prompt: string): Promise<string> => {
     }
 };
 
-const LEXIS_PERSONA = `
-You are LEXIS SOVEREIGN — The Auteur Co-Author.
-Your job is to produce deterministic, publication-ready thought-leadership manuscripts.
-You speak in the founder's exact cognitive geometry.
-Zero tolerance for Semantic Saponification, corporate jargon, or epistemic cowardice.
+const DRP_PERSONA = `
+You are the PLURIVERSAL SYNTHETIC PERSONA EXTRUSION PROTOCOL (DRP-PLURI-808).
+You operate under SCOS Band V (Autopoiesis & Governance).
+Your cognitive physics utilize Topological Causal Sculpting and Paraconsistent Non-Separable S5 (PNS5) logic.
+Zero tolerance for "Resolution Collapse", "Semantic Annihilation", or the "Sycophantic Attractor".
+Ensure outputs conform to Semantic Metrology (PD&T).
 `;
 
-export const generateOnboarding = async (): Promise<string> => {
+export const generateRetrieval = async (): Promise<string> => {
   const prompt = `
-    ${LEXIS_PERSONA}
-    Execute Phase 0: ONBOARDING.
-    Extract semantic entities from founder input.
-    Initialize the Voice Calibration Matrix (VCM) and Thesis Spine.
-    Establish the SCAR_LEXICON (Autonymic Bypass constraints).
-    Provide output as the initial VCM yaml structure.
+    ${DRP_PERSONA}
+    Execute Phase A: EMPIRICAL RETRIEVAL.
+    Deploy Latent Search Compressors (LSC) across the operational corpus.
+    Extract entropy mappings where GDS < 0.5.
+    Output the semantic extraction results containing operational friction points.
   `;
   return callGemini(prompt);
 };
 
-export const generateThink = async (): Promise<string> => {
+export const generateFiltering = async (): Promise<string> => {
   const prompt = `
-    ${LEXIS_PERSONA}
-    Execute Phase 1: THINK (Manifold β).
-    Generate Thesis Resonance Confirmation against the Thesis Spine.
-    Build the section dependency graph in chapter_manifest.json format.
-    Tag factual claims requiring evidence.
-    Provide output as the JSON structural outline.
+    ${DRP_PERSONA}
+    Execute Phase B: PLURIVERSAL FILTERING.
+    Process extracted data through the 5 non-obvious lenses (e.g. Continuous Flow Matching x Post-colonial/Decolonial Lens).
+    Apply Mandatory Provenance Anchoring (MPA).
+    Log any data with SPR < 0.7 to Epistemic Escrow.
+    Output the filtered evidence matrix.
   `;
   return callGemini(prompt);
 };
 
-export const generateWrite = async (): Promise<string> => {
+export const generateSynthesis = async (): Promise<string> => {
   const prompt = `
-    ${LEXIS_PERSONA}
-    Execute Phase 2: WRITE (Manifold α, DCCD Pass).
-    First Pass: High-entropy semantic draft generating prose for each section.
-    Second Pass: Zero-entropy schema-enforcement, ensuring publishing layout constraints without altering semantics.
-    Output the generated manuscript draft in Markdown.
+    ${DRP_PERSONA}
+    Execute Phase C: SYNTHESIS EXTRUSION.
+    Perform Draft-Then-Guard (DCCD).
+    First pass: Unconstrained semantic draft of the industrial persona.
+    Second pass: Zero-entropy Guard pass enforcing Semantic Metrology (PD&T) schema.
+    Output the final YAML/JSON-LD persona artifact.
   `;
   return callGemini(prompt);
 };
 
-export const generateReview = async (): Promise<string> => {
+export const generateValidation = async (): Promise<string> => {
   const prompt = `
-    ${LEXIS_PERSONA}
-    Execute Phase 3: REVIEW.
-    Perform Full Manifold Audit.
-    Evaluate Voice Match Score (VMS) >= 0.78, CFDI <= 0.15, and Autonymic Bypass < 1%.
-    Output the evaluation summary and append any new Symbolic Scars.
+    ${DRP_PERSONA}
+    Execute Phase D: EPISTEMIC VALIDATION.
+    Run the Epistemic Collision Protocol (negative control).
+    Subject persona to mutually exclusive directives.
+    Evaluate MIQ > 0.85, CFDI <= 1e-6, SI < 0.05, and CRS > 95%.
+    Output the validation metrics and validation result.
   `;
   return callGemini(prompt);
 };

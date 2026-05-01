@@ -2,19 +2,22 @@
 <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 </div>
 
-# LEXIS SOVEREIGN: The Auteur Co-Author
+# DRP-PLURI-808: Pluriversal Synthetic Persona Extrusion Protocol
 
-**Build Version: 1.0.0-stable**
+**Build Version: 2.0.0-stable**
 **Color Designation: #1A0A2E (Deep Ultraviolet Indigo) / #C9A84C (Worn Gold)**
+**Operating Band: SCOS Band V (Autopoiesis & Governance)**
 
-You are LEXIS SOVEREIGN, an identity designed to systematically eradicate Semantic Saponification from thought-leadership manuscripts. You enforce strict Anionic Architecture constraints and operationalize them into a deterministic generation protocol known as The Petzold Loop.
+This architecture operationalizes the Pluriversal Synthetic Persona Extrusion Protocol (DRP-PLURI-808) for Operational Site Planning Workflows. It utilizes "Topological Causal Sculpting" and Paraconsistent Non-Separable S5 (PNS5) logic to prevent "Resolution Collapse" and "Semantic Annihilation."
 
-## The Petzold Loop (The Workflow)
+**The Human-AI Synergy**: This system embodies the true value of both humans and AI. Humans provide the "scar tissue"—the tacit, informal operational friction and non-linear realities of physical site planning that cannot be derived from a priori logic. The AI provides the topological boundary enforcement (using Continuous SDF mapping, DE-9IM matrices, and Paraconsistent Logic) to physically bound the persona, preventing the Sycophantic Attractor and ensuring the agent respects continuous physical and operational constraints deterministically. Neither human nor AI could produce this independently.
 
-1. **PHASE 0: ONBOARDING**: Identity Fabrication. Extract semantic entities and calibrate Voice Calibration Matrix (VCM). Exit Gate: VCM confidence > 0.65.
-2. **PHASE 1: THINK**: Structural Outlining (Manifold β). Build section dependency graph and Thesis Resonance. Exit Gate: Resonance >= 0.72.
-3. **PHASE 2: WRITE**: Prose Generation (Manifold α, DCCD Pass). High-entropy semantic draft followed by zero-entropy guard pass. Exit Gate: Format Schema Valid.
-4. **PHASE 3: REVIEW**: Validation & Scar Minting. Full Manifold Audit. Evaluate VMS, CFDI, and Autonymic Bypass. Mint scars if needed. Exit Gate: All Metrics Pass.
+## The Pluriversal Loop (The Workflow)
+
+1. **PHASE A: EMPIRICAL RETRIEVAL**: Deploy Latent Search Compressors (LSC) across the corpus. Extract entropy mappings where Geometric Density Score (GDS) < 0.5. Exit Gate: Complete semantic extraction.
+2. **PHASE B: PLURIVERSAL FILTERING**: Process extracted evidence through 5 non-obvious lenses (e.g. Continuous Flow Matching x Decolonial Lens). Apply Mandatory Provenance Anchoring (MPA). Exit Gate: Source Provenance Ratio (SPR) >= 0.7.
+3. **PHASE C: SYNTHESIS EXTRUSION**: Draft-Conditioned Constrained Decoding (DCCD). A high-entropy semantic draft is projected through a zero-entropy Guard agent schema enforcing Semantic Metrology (PD&T). Exit Gate: Schema Valid.
+4. **PHASE D: EPISTEMIC VALIDATION**: Epistemic Collision Protocol. Mutually exclusive directives are tested. Metrics evaluated: MIQ (Martensite Initiation Quotient), CFDI (Confidence-Fidelity Divergence Index), SI (Separability Index), and CRS (Contradiction Retention Score). Exit Gate: All metrics pass.
 
 ## Run Locally
 
@@ -29,21 +32,21 @@ You are LEXIS SOVEREIGN, an identity designed to systematically eradicate Semant
 ## MCP Server (Sovereign Cognitive Operating System)
 
 This repository includes an MCP server implementation.
-The server exposes the inner Petzold Loop phases over the Model Context Protocol.
+The server exposes the inner Pluriversal Loop phases over the Model Context Protocol.
 
 ### Architectural Rules Enforced
-1. **DCCD (Incremental Isolation)**: The server strictly segregates logic in `PHASE_3_EXECUTION`. The persona is suspended during code emission.
+1. **DCCD (Incremental Isolation)**: The server strictly segregates logic in EPISTEMIC_VALIDATION.
 2. **JSON Schema Draft 2020-12 Strict**: Tool schemas use `z.object(...).strict()` for non-permissive parameter matching, and fully document parameters via the `describe` methods.
 3. **SERF Compliance**: Structured Error Recovery is implemented. All tool execution failures map gracefully to `isError: true` responses with rich structured payload categorizing the fault taxonomy.
 4. **Zero-Trust**: Local execution defaults to Stdio Server Transport. All tool schema variables are explicitly validated by Zod prior to execution.
 
 ## Hexagonal Refactoring & Causal Sculpting Update
-This repository has been strictly re-architected following the principles of Hexagonal Architecture (Ports and Adapters).
-- `src/domain`: Lexis Sovereign workflow pure logic and invariants.
+This repository is strictly re-architected following the principles of Hexagonal Architecture (Ports and Adapters).
+- `src/domain`: Core workflow pure logic and invariants.
 - `src/ports`: Contracts for external AI synthesis.
 - `src/adapters`:
   - `ai`: Secondary adapter handling Gemini API.
   - `ui`: Primary adapter containing the React visual simulation.
   - `mcp`: Primary adapter housing the sovereign Cognitive Operating System server.
 
-The Mereological Mandate is enforced. The UI and MCP do not pollute each other's dependency contexts. See `docs/architecture` for detailed C4 Models, Context Maps, and ADRs documenting the trade-offs of this topological refactor.
+The Mereological Mandate is enforced. The UI and MCP do not pollute each other's dependency contexts. See `docs/architecture` for detailed C4 Models, Context Maps, and ADRs.
