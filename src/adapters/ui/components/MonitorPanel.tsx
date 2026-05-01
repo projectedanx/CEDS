@@ -44,21 +44,27 @@ export const MonitorPanel: React.FC<MonitorPanelProps> = ({ reflexiveCheck, onSe
       <h2 className="text-xl font-semibold text-white mb-2 font-mono">CALIBRATION</h2>
       <div className="space-y-2">
         <TestButton 
-          label="VMS (Voice Match)"
-          onClick={() => onSelfTest('vms')}
-          status={selfTestResults.vms}
+          label="MIQ (Martensite)"
+          onClick={() => onSelfTest('miq')}
+          status={selfTestResults.miq}
           disabled={isProcessing}
         />
         <TestButton 
-          label="CFDI (Confidence)"
+          label="CFDI (Fidelity)"
           onClick={() => onSelfTest('cfdi')}
           status={selfTestResults.cfdi}
           disabled={isProcessing}
         />
         <TestButton 
-          label="Bypass (No Jargon)"
-          onClick={() => onSelfTest('bypass')}
-          status={selfTestResults.bypass}
+          label="SI (Separability)"
+          onClick={() => onSelfTest('si')}
+          status={selfTestResults.si}
+          disabled={isProcessing}
+        />
+        <TestButton
+          label="CRS (Retention)"
+          onClick={() => onSelfTest('crs')}
+          status={selfTestResults.crs}
           disabled={isProcessing}
         />
       </div>

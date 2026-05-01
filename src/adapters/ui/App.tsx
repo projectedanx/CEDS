@@ -4,7 +4,7 @@ import { ControlPanel } from './components/ControlPanel';
 import { ProcessFlow } from './components/ProcessFlow';
 import { MonitorPanel } from './components/MonitorPanel';
 import { StartButton } from './components/StartButton';
-import { generateOnboarding, generateThink, generateWrite, generateReview } from '../ai/geminiService';
+import { generateRetrieval, generateFiltering, generateSynthesis, generateValidation } from '../ai/geminiService';
 import type { Phase, AgentStatus, ProcessState, SelfTestResults } from '../../domain/types';
 import { initialPhases, initialAgentStatus, initialSelfTestResults } from '../../domain/constants';
 
@@ -29,41 +29,41 @@ const App: React.FC = () => {
   
   const runSimulation = async () => {
     setProcessState('RUNNING');
-    setAgentStatus({ semantic_engine: 'READY', schema_engine: 'READY', validation_engine: 'READY' });
+    setAgentStatus({ lsc_engine: 'READY', dccd_engine: 'READY', validation_engine: 'READY' });
     
     const runWithDelay = <T,>(fn: () => Promise<T>, delay: number): Promise<T> => 
       new Promise(resolve => setTimeout(() => resolve(fn()), delay));
 
     try {
-      // Phase 0: ONBOARDING
+      // Phase A: EMPIRICAL_RETRIEVAL
       updatePhase(0, { status: 'IN_PROGRESS' });
-      setAgentStatus(prev => ({ ...prev, semantic_engine: 'ACTIVE' }));
-      const onboardingResult = await runWithDelay(generateOnboarding, 1500);
-      updatePhase(0, { status: 'COMPLETED', output: onboardingResult });
-      setAgentStatus(prev => ({ ...prev, semantic_engine: 'STANDBY' }));
+      setAgentStatus(prev => ({ ...prev, lsc_engine: 'ACTIVE' }));
+      const retrievalResult = await runWithDelay(generateRetrieval, 1500);
+      updatePhase(0, { status: 'COMPLETED', output: retrievalResult });
+      setAgentStatus(prev => ({ ...prev, lsc_engine: 'STANDBY' }));
 
-      // Phase 1: THINK
+      // Phase B: PLURIVERSAL_FILTERING
       updatePhase(1, { status: 'IN_PROGRESS' });
-      setAgentStatus(prev => ({ ...prev, semantic_engine: 'ACTIVE' }));
-      const thinkResult = await runWithDelay(generateThink, 2000);
-      updatePhase(1, { status: 'COMPLETED', output: thinkResult });
-      setAgentStatus(prev => ({ ...prev, semantic_engine: 'STANDBY' }));
+      setAgentStatus(prev => ({ ...prev, lsc_engine: 'ACTIVE' }));
+      const filteringResult = await runWithDelay(generateFiltering, 2000);
+      updatePhase(1, { status: 'COMPLETED', output: filteringResult });
+      setAgentStatus(prev => ({ ...prev, lsc_engine: 'STANDBY' }));
 
-      // Phase 2: WRITE
+      // Phase C: SYNTHESIS_EXTRUSION
       updatePhase(2, { status: 'IN_PROGRESS' });
-      setAgentStatus(prev => ({ ...prev, schema_engine: 'ACTIVE', validation_engine: 'ACTIVE' }));
-      const writeResult = await runWithDelay(generateWrite, 2000);
-      updatePhase(2, { status: 'COMPLETED', output: writeResult });
-      setAgentStatus(prev => ({ ...prev, schema_engine: 'STANDBY', validation_engine: 'STANDBY' }));
+      setAgentStatus(prev => ({ ...prev, dccd_engine: 'ACTIVE' }));
+      const synthesisResult = await runWithDelay(generateSynthesis, 2000);
+      updatePhase(2, { status: 'COMPLETED', output: synthesisResult });
+      setAgentStatus(prev => ({ ...prev, dccd_engine: 'STANDBY' }));
 
-      // Phase 3: REVIEW
+      // Phase D: EPISTEMIC_VALIDATION
       updatePhase(3, { status: 'IN_PROGRESS' });
       setAgentStatus(prev => ({ ...prev, validation_engine: 'ACTIVE' }));
-      const reviewResult = await runWithDelay(generateReview, 1500);
-      updatePhase(3, { status: 'COMPLETED', output: reviewResult });
+      const validationResult = await runWithDelay(generateValidation, 1500);
+      updatePhase(3, { status: 'COMPLETED', output: validationResult });
       setAgentStatus(prev => ({ ...prev, validation_engine: 'STANDBY' }));
 
-      setReflexiveCheck("All gates cleared. Documentation artifact extruded successfully.");
+      setReflexiveCheck("All gates cleared. Persona artifact extruded successfully.");
       setProcessState('COMPLETED');
     } catch (error) {
       console.error("Simulation failed:", error);

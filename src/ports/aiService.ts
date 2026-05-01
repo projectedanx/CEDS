@@ -1,6 +1,6 @@
 export interface IAIService {
-    generateThink(): Promise<string>;
-    generateDraftVoice(): Promise<string>;
-    generateGuard(): Promise<string>;
-    generateExtrude(): Promise<string>;
+    generateRetrieval(): Promise<string>;
+    generateFiltering(): Promise<string>;
+    generateSynthesis(): Promise<string>;
+    generateValidation(): Promise<string>;
 }

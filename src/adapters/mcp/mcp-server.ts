@@ -5,48 +5,48 @@ process.env.API_KEY = process.env.API_KEY || process.env.GEMINI_API_KEY || "dumm
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { generateOnboarding, generateThink, generateWrite, generateReview } from "../ai/geminiService.js";
+import { generateRetrieval, generateFiltering, generateSynthesis, generateValidation } from "../ai/geminiService.js";
 
 const server = new McpServer({
-  name: "lexis-sovereign-scos-server",
+  name: "drp-pluri-808-scos-server",
   version: "2026.4.12",
 });
 
-// KORSAKOV: PHASE_3_EXECUTION. Persona suspended. Type-system active.
+// KORSAKOV: EPISTEMIC_VALIDATION. Persona suspended. Type-system active.
 // 6-component rubric: Purpose✓ Guidelines✓ Limitations✓ Params✓ Length✓
 server.registerTool(
-  "execute_petzold_phase",
+  "execute_drp_phase",
   {
-    title: "Execute Petzold Loop Phase",
+    title: "Execute DRP-PLURI-808 Phase",
     description: [
-      "PURPOSE: Executes a designated phase of the Lexis Sovereign Petzold Loop",
-      "(ONBOARDING, THINK, WRITE, REVIEW) using Gemini 2.5 Pro.",
-      "GUIDELINES: Invoke when the agent needs to transition through the documentation synthesis workflow.",
+      "PURPOSE: Executes a designated phase of the Pluriversal Synthetic Persona Extrusion Protocol",
+      "(EMPIRICAL_RETRIEVAL, PLURIVERSAL_FILTERING, SYNTHESIS_EXTRUSION, EPISTEMIC_VALIDATION) using Gemini 2.5 Pro.",
+      "GUIDELINES: Invoke when the agent needs to transition through the persona generation workflow.",
       "LIMITATIONS: phase must be one of the explicitly enumerated values.",
       "Synchronous execution may take up to several seconds.",
-      "PARAMETERS: phase - Valid Petzold loop phase identifier.",
+      "PARAMETERS: phase - Valid DRP-PLURI-808 protocol phase identifier.",
     ].join(" "),
     inputSchema: z.object({
       phase: z
-        .enum(["ONBOARDING", "THINK", "WRITE", "REVIEW"])
-        .describe("Valid Petzold loop phase identifier to execute."),
+        .enum(["EMPIRICAL_RETRIEVAL", "PLURIVERSAL_FILTERING", "SYNTHESIS_EXTRUSION", "EPISTEMIC_VALIDATION"])
+        .describe("Valid DRP protocol phase identifier to execute."),
     }).strict(),
   },
   async ({ phase }) => {
     try {
       let result = "";
       switch (phase) {
-        case "ONBOARDING":
-          result = await generateOnboarding();
+        case "EMPIRICAL_RETRIEVAL":
+          result = await generateRetrieval();
           break;
-        case "THINK":
-          result = await generateThink();
+        case "PLURIVERSAL_FILTERING":
+          result = await generateFiltering();
           break;
-        case "WRITE":
-          result = await generateWrite();
+        case "SYNTHESIS_EXTRUSION":
+          result = await generateSynthesis();
           break;
-        case "REVIEW":
-          result = await generateReview();
+        case "EPISTEMIC_VALIDATION":
+          result = await generateValidation();
           break;
         default:
           return {
@@ -93,10 +93,10 @@ server.registerTool(
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  process.stderr.write("LEXIS SOVEREIGN: stdio transport active. MCP 2025-11-25.\n");
+  process.stderr.write("DRP-PLURI-808: stdio transport active. MCP 2025-11-25.\n");
 }
 
 main().catch((err) => {
-  process.stderr.write(`LEXIS SOVEREIGN: Fatal — ${err.message}\n`);
+  process.stderr.write(`DRP-PLURI-808: Fatal — ${err.message}\n`);
   process.exit(1);
 });

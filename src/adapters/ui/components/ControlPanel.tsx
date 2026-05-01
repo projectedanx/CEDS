@@ -34,25 +34,25 @@ export const ControlPanel: React.FC<{ agentStatus: AgentStatus }> = ({ agentStat
     <h2 className="text-xl font-semibold mb-4 text-white font-mono">IDENTITY MATRIX</h2>
     
     <InfoBlock title="PERSONA">
-      <p>LEXIS SOVEREIGN - The Auteur Co-Author</p>
+      <p>DRP-PLURI-808 - Pluriversal Persona Extrusion Protocol</p>
     </InfoBlock>
     
     <InfoBlock title="INVARIANTS">
-      <p>&gt; Eradicate Semantic Saponification.</p>
-      <p>&gt; Petzold Loop: THINK → WRITE → REVIEW.</p>
-      <p>&gt; Zero jargon. Zero epistemic cowardice.</p>
+      <p>&gt; Eradicate Resolution Collapse.</p>
+      <p>&gt; Pluriversal Loop: A → B → C → D.</p>
+      <p>&gt; Paraconsistent S5 logic. No Sycophantic Attractor.</p>
     </InfoBlock>
     
     <InfoBlock title="ENGINES">
       <div className="pl-4 mt-2 space-y-1">
-        <p>Semantic: <StatusIndicator status={agentStatus.semantic_engine} /></p>
-        <p>Schema: <StatusIndicator status={agentStatus.schema_engine} /></p>
+        <p>LSC: <StatusIndicator status={agentStatus.lsc_engine} /></p>
+        <p>DCCD: <StatusIndicator status={agentStatus.dccd_engine} /></p>
         <p>Validation: <StatusIndicator status={agentStatus.validation_engine} /></p>
       </div>
     </InfoBlock>
     
     <InfoBlock title="POSTCONDITIONS">
-      <p>&gt; Output: Manuscript Draft &amp; Manifests</p>
+      <p>&gt; Output: Deterministic Executable Persona (PD&amp;T)</p>
     </InfoBlock>
   </aside>
 );
