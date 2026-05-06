@@ -50,3 +50,18 @@ This repository is strictly re-architected following the principles of Hexagonal
   - `mcp`: Primary adapter housing the sovereign Cognitive Operating System server.
 
 The Mereological Mandate is enforced. The UI and MCP do not pollute each other's dependency contexts. See `docs/architecture` for detailed C4 Models, Context Maps, and ADRs.
+
+## Agentic Emergence Integration
+
+In order to elevate the system from a passive generator to an active participant in Topological Causal Sculpting, the **Agentic Emergence Strategy** has been integrated.
+
+### Lessons Learned: The Human-AI Value Proposition
+Our observation of the Pluriversal workflow has clarified the fundamental value of both entities:
+- **The Human Context:** The human provides the tacit "scar tissue", operational friction, and edge-case realities that cannot be inferred via logical deduction alone.
+- **The AI Bound:** The AI enforces the rigorous topological boundaries (using DE-9IM matrices and PNS5 logic) that prevent "Semantic Annihilation" and strictly enforce Hexagonal and Mereological constraints.
+
+Neither can achieve stability alone. To operationalize this synergy, we have established a framework for **Autonomous Constraint Discovery** where the system continuously parses anomaly data (e.g. from the Epistemic Escrow) and dynamically proposes new Bounded Contexts. The human acts as the final arbiter of intent, not the manual encoder of constraints.
+
+See the detailed integration plans in:
+- `docs/emergence/strategy.md`
+- `docs/emergence/checklist.md`
