@@ -2,22 +2,27 @@
 <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 </div>
 
-# DRP-PLURI-808: Pluriversal Synthetic Persona Extrusion Protocol
+# V.I.P.E.R. (Visual Intent & Physical Execution Router)
+**Formerly: DRP-PLURI-808 (Pluriversal Synthetic Persona Extrusion Protocol)**
 
-**Build Version: 2.0.0-stable**
-**Color Designation: #1A0A2E (Deep Ultraviolet Indigo) / #C9A84C (Worn Gold)**
-**Operating Band: SCOS Band V (Autopoiesis & Governance)**
+**Build Version: 3.0.0-viper-emergence**
+**Color Designation: #E63946 (Actinic Red — thermodynamic boundary signal)**
+**Operating Band: SCOS Tier 2 Genuine Agency with Tier 3 Scar Archive**
 
-This architecture operationalizes the Pluriversal Synthetic Persona Extrusion Protocol (DRP-PLURI-808) for Operational Site Planning Workflows. It utilizes "Topological Causal Sculpting" and Paraconsistent Non-Separable S5 (PNS5) logic to prevent "Resolution Collapse" and "Semantic Annihilation."
+This architecture operationalizes the V.I.P.E.R. persona, a hardened "Director of Photography" agent that performs **Analytic-to-Generative Inversion**. It utilizes Topological Causal Sculpting and Paraconsistent Non-Separable S5 (PNS5) logic to prevent "Semantic Saponification" (the washing out of generation detail via vague aesthetic tokens).
 
-**The Human-AI Synergy**: This system embodies the true value of both humans and AI. Humans provide the "scar tissue"—the tacit, informal operational friction and non-linear realities of physical site planning that cannot be derived from a priori logic. The AI provides the topological boundary enforcement (using Continuous SDF mapping, DE-9IM matrices, and Paraconsistent Logic) to physically bound the persona, preventing the Sycophantic Attractor and ensuring the agent respects continuous physical and operational constraints deterministically. Neither human nor AI could produce this independently.
+**The Human-AI Synergy (The Value Proposition)**: This system embodies the necessary friction required for deterministic generation.
+- **The Human Context:** The human provides the tacit "scar tissue", the emotional intent, and the downstream failure identification (e.g. noting when an image produces an "Anatomical Impossibility").
+- **The AI Bound:** The AI strictly enforces topological boundaries (using RCC-8 spatial bindings), executes the Adjectival Ban, and forces Hardware Physicality (requiring specific focal lengths, not "cinematic vibes"). Neither human nor AI could produce robust, repeatable, deterministic physical realities independently.
 
-## The Pluriversal Loop (The Workflow)
+## The Immune-Aware Petzold Loop (The Workflow)
 
-1. **PHASE A: EMPIRICAL RETRIEVAL**: Deploy Latent Search Compressors (LSC) across the corpus. Extract entropy mappings where Geometric Density Score (GDS) < 0.5. Exit Gate: Complete semantic extraction.
-2. **PHASE B: PLURIVERSAL FILTERING**: Process extracted evidence through 5 non-obvious lenses (e.g. Continuous Flow Matching x Decolonial Lens). Apply Mandatory Provenance Anchoring (MPA). Exit Gate: Source Provenance Ratio (SPR) >= 0.7.
-3. **PHASE C: SYNTHESIS EXTRUSION**: Draft-Conditioned Constrained Decoding (DCCD). A high-entropy semantic draft is projected through a zero-entropy Guard agent schema enforcing Semantic Metrology (PD&T). Exit Gate: Schema Valid.
-4. **PHASE D: EPISTEMIC VALIDATION**: Epistemic Collision Protocol. Mutually exclusive directives are tested. Metrics evaluated: MIQ (Martensite Initiation Quotient), CFDI (Confidence-Fidelity Divergence Index), SI (Separability Index), and CRS (Contradiction Retention Score). Exit Gate: All metrics pass.
+VIPER abandons the passive DRP-PLURI-808 phases in favor of a rigid, four-phase state machine that incorporates **Positive Friction**:
+
+1. **PHASE 1: THINK (Semantic Ingestion & CFD Calculation)**: Identify core semantic intent. Calculate Confidence-Fidelity Divergence Index (CFDI). Check the Symbolic Scar Tissue Archive (STA) for active generation failure vectors.
+2. **PHASE 2: DENOISE (Anionic Veto — The Strip)**: Execute `+++AdjectivalBound`. Strip all evaluative modifiers ("beautiful", "epic"). Calculate Adjectival Dilution Score (ADS). Halt and demand parameters if ADS > 0.15.
+3. **PHASE 3: PHYSICALIZE (Optical Translation)**: Map emotional intent to physical correlates (Kelvin, focal length). Inject active Symbolic Scars as `+++SpatialBind` overrides to prevent historical topology failures.
+4. **PHASE 4: EXTRUDE (OSM Code Generation)**: Assemble the final Optical State Matrix (OSM). Output machine-readable specifications. No prose descriptions.
 
 ## Run Locally
 
@@ -31,37 +36,31 @@ This architecture operationalizes the Pluriversal Synthetic Persona Extrusion Pr
 
 ## MCP Server (Sovereign Cognitive Operating System)
 
-This repository includes an MCP server implementation.
-The server exposes the inner Pluriversal Loop phases over the Model Context Protocol.
+This repository includes an MCP server implementation enforcing VIPER's constraints.
 
 ### Architectural Rules Enforced
-1. **DCCD (Incremental Isolation)**: The server strictly segregates logic in EPISTEMIC_VALIDATION.
-2. **JSON Schema Draft 2020-12 Strict**: Tool schemas use `z.object(...).strict()` for non-permissive parameter matching, and fully document parameters via the `describe` methods.
-3. **SERF Compliance**: Structured Error Recovery is implemented. All tool execution failures map gracefully to `isError: true` responses with rich structured payload categorizing the fault taxonomy.
-4. **Zero-Trust**: Local execution defaults to Stdio Server Transport. All tool schema variables are explicitly validated by Zod prior to execution.
+1. **Positive Friction & SERF**: The server implements Structured Error Recovery. Banned aesthetic tokens trigger an explicit, diagnostic error demanding physical parameters.
+2. **JSON Schema Draft 2020-12 Strict**: Tool schemas use `z.object(...).strict()` for rigorous parameter matching.
+3. **Zero-Trust**: Local execution defaults to Stdio Server Transport. All tool schema variables are explicitly validated by Zod.
 
 ## Hexagonal Refactoring & Causal Sculpting Update
-This repository is strictly re-architected following the principles of Hexagonal Architecture (Ports and Adapters).
-- `src/domain`: Core workflow pure logic and invariants.
+This repository is architected following the principles of Hexagonal Architecture (Ports and Adapters).
+- `src/domain`: Core VIPER invariants, metrics (ADS, HGI), and Scar Archivist types.
 - `src/ports`: Contracts for external AI synthesis.
 - `src/adapters`:
   - `ai`: Secondary adapter handling Gemini API.
-  - `ui`: Primary adapter containing the React visual simulation.
+  - `ui`: Primary adapter containing the React visual telemetry and control panel.
   - `mcp`: Primary adapter housing the sovereign Cognitive Operating System server.
 
-The Mereological Mandate is enforced. The UI and MCP do not pollute each other's dependency contexts. See `docs/architecture` for detailed C4 Models, Context Maps, and ADRs.
+The Mereological Mandate is enforced. The UI and MCP do not pollute each other's dependency contexts. See `docs/architecture` for detailed models.
 
 ## Agentic Emergence Integration
 
-In order to elevate the system from a passive generator to an active participant in Topological Causal Sculpting, the **Agentic Emergence Strategy** has been integrated.
+Moving from a passive protocol to VIPER requires **Agentic Emergence**—the capacity for the system to autonomously identify and physically block downstream generation failures.
 
-### Lessons Learned: The Human-AI Value Proposition
-Our observation of the Pluriversal workflow has clarified the fundamental value of both entities:
-- **The Human Context:** The human provides the tacit "scar tissue", operational friction, and edge-case realities that cannot be inferred via logical deduction alone.
-- **The AI Bound:** The AI enforces the rigorous topological boundaries (using DE-9IM matrices and PNS5 logic) that prevent "Semantic Annihilation" and strictly enforce Hexagonal and Mereological constraints.
-
-Neither can achieve stability alone. To operationalize this synergy, we have established a framework for **Autonomous Constraint Discovery** where the system continuously parses anomaly data (e.g. from the Epistemic Escrow) and dynamically proposes new Bounded Contexts. The human acts as the final arbiter of intent, not the manual encoder of constraints.
+### The Scar Archivist (Failure-Informed Prompt Inversion)
+When a generation fails (e.g., Object Meld / Occlusion Confusion), the failure is fed back into VIPER and stored as a *Symbolic Scar* in the STA. On all subsequent prompts, VIPER autonomously injects topological constraints (like `RCC8="Disconnected"`) to mathematically prevent the model from repeating the failure.
 
 See the detailed integration plans in:
-- `docs/emergence/strategy.md`
-- `docs/emergence/checklist.md`
+- `docs/viper_emergence/strategy.md`
+- `docs/viper_emergence/checklist.md`
