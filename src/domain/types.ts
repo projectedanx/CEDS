@@ -14,6 +14,7 @@ export interface AgentStatus {
   lsc_engine: AgentState;
   dccd_engine: AgentState;
   validation_engine: AgentState;
+  emergence_engine: AgentState;
 }
 
 export interface SelfTestResults {
@@ -21,4 +22,22 @@ export interface SelfTestResults {
   cfdi: SelfTestState;
   si: SelfTestState;
   crs: SelfTestState;
+  ads: SelfTestState;
+  hgi: SelfTestState;
+  scr: SelfTestState;
+}
+
+export interface SymbolicScar {
+  id: string;
+  topologyFailure: string;
+  vsaHypervector: string;
+  description: string;
+}
+
+export type ScarArchive = SymbolicScar[];
+
+export interface EmergentProposal {
+  contextName: string;
+  justification: string;
+  fipiReference: string;
 }

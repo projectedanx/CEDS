@@ -1,12 +1,12 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { Header } from './components/Header';
 import { ControlPanel } from './components/ControlPanel';
 import { ProcessFlow } from './components/ProcessFlow';
-import { MonitorPanel } from './components/MonitorPanel';
 import { StartButton } from './components/StartButton';
-import { generateRetrieval, generateFiltering, generateSynthesis, generateValidation } from '../ai/geminiService';
-import type { Phase, AgentStatus, ProcessState, SelfTestResults } from '../../domain/types';
-import { initialPhases, initialAgentStatus, initialSelfTestResults } from '../../domain/constants';
+import { MonitorPanel } from './components/MonitorPanel';
+import type { Phase, AgentStatus, ProcessState, SelfTestResults, ScarArchive } from '../../domain/types';
+import { initialPhases, initialAgentStatus, initialSelfTestResults, initialScarArchive } from '../../domain/constants';
+import { executeThink, executeDenoise, executePhysicalize, executeExtrude, generateEmergentContextProposal } from '../ai/geminiService';
 
 const App: React.FC = () => {
   const [processState, setProcessState] = useState<ProcessState>('IDLE');
@@ -14,6 +14,8 @@ const App: React.FC = () => {
   const [agentStatus, setAgentStatus] = useState<AgentStatus>(initialAgentStatus);
   const [reflexiveCheck, setReflexiveCheck] = useState<string>('');
   const [selfTestResults, setSelfTestResults] = useState<SelfTestResults>(initialSelfTestResults);
+  const [scarArchive, setScarArchive] = useState<ScarArchive>(initialScarArchive);
+  const [emergentProposal, setEmergentProposal] = useState<string | null>(null);
 
   const resetState = useCallback(() => {
     setProcessState('IDLE');
@@ -21,6 +23,7 @@ const App: React.FC = () => {
     setAgentStatus(initialAgentStatus);
     setReflexiveCheck('');
     setSelfTestResults(initialSelfTestResults);
+    setEmergentProposal(null);
   }, []);
 
   const updatePhase = (index: number, updates: Partial<Phase>) => {
@@ -29,47 +32,60 @@ const App: React.FC = () => {
   
   const runSimulation = async () => {
     setProcessState('RUNNING');
-    setAgentStatus({ lsc_engine: 'READY', dccd_engine: 'READY', validation_engine: 'READY' });
+    setAgentStatus({ lsc_engine: 'READY', dccd_engine: 'READY', validation_engine: 'READY', emergence_engine: 'READY' });
     
     const runWithDelay = <T,>(fn: () => Promise<T>, delay: number): Promise<T> => 
       new Promise(resolve => setTimeout(() => resolve(fn()), delay));
 
     try {
-      // Phase A: EMPIRICAL_RETRIEVAL
+      const initialPrompt = "Create a cinematic masterpiece of a futuristic city at night.";
+
+      // Phase A: THINK
       updatePhase(0, { status: 'IN_PROGRESS' });
       setAgentStatus(prev => ({ ...prev, lsc_engine: 'ACTIVE' }));
-      const retrievalResult = await runWithDelay(generateRetrieval, 1500);
-      updatePhase(0, { status: 'COMPLETED', output: retrievalResult });
+      const thinkResult = await runWithDelay(() => executeThink(initialPrompt, scarArchive), 1500);
+      updatePhase(0, { status: 'COMPLETED', output: thinkResult });
       setAgentStatus(prev => ({ ...prev, lsc_engine: 'STANDBY' }));
 
-      // Phase B: PLURIVERSAL_FILTERING
+      // Phase B: DENOISE
       updatePhase(1, { status: 'IN_PROGRESS' });
-      setAgentStatus(prev => ({ ...prev, lsc_engine: 'ACTIVE' }));
-      const filteringResult = await runWithDelay(generateFiltering, 2000);
-      updatePhase(1, { status: 'COMPLETED', output: filteringResult });
-      setAgentStatus(prev => ({ ...prev, lsc_engine: 'STANDBY' }));
-
-      // Phase C: SYNTHESIS_EXTRUSION
-      updatePhase(2, { status: 'IN_PROGRESS' });
       setAgentStatus(prev => ({ ...prev, dccd_engine: 'ACTIVE' }));
-      const synthesisResult = await runWithDelay(generateSynthesis, 2000);
-      updatePhase(2, { status: 'COMPLETED', output: synthesisResult });
+      const denoiseResult = await runWithDelay(() => executeDenoise(initialPrompt), 2000);
+      updatePhase(1, { status: 'COMPLETED', output: denoiseResult });
       setAgentStatus(prev => ({ ...prev, dccd_engine: 'STANDBY' }));
 
-      // Phase D: EPISTEMIC_VALIDATION
-      updatePhase(3, { status: 'IN_PROGRESS' });
+      // Check Positive Friction
+      if (denoiseResult.includes("+++EpistemicEscrow")) {
+          throw new Error("ADJECTIVAL_BAN_BREACH: ADS exceeded 0.15. Prompt rejected. Provide physical optical parameters.");
+      }
+
+      // Phase C: PHYSICALIZE
+      updatePhase(2, { status: 'IN_PROGRESS' });
       setAgentStatus(prev => ({ ...prev, validation_engine: 'ACTIVE' }));
-      const validationResult = await runWithDelay(generateValidation, 1500);
-      updatePhase(3, { status: 'COMPLETED', output: validationResult });
+      const physicalizeResult = await runWithDelay(() => executePhysicalize(denoiseResult, scarArchive), 2000);
+      updatePhase(2, { status: 'COMPLETED', output: physicalizeResult });
       setAgentStatus(prev => ({ ...prev, validation_engine: 'STANDBY' }));
 
-      setReflexiveCheck("All gates cleared. Persona artifact extruded successfully.");
+      // Phase D: EXTRUDE
+      updatePhase(3, { status: 'IN_PROGRESS' });
+      setAgentStatus(prev => ({ ...prev, emergence_engine: 'ACTIVE' }));
+      const extrudeResult = await runWithDelay(() => executeExtrude(physicalizeResult), 1500);
+      updatePhase(3, { status: 'COMPLETED', output: extrudeResult });
+      setAgentStatus(prev => ({ ...prev, emergence_engine: 'STANDBY' }));
+
+      setReflexiveCheck("All gates cleared. Optical State Matrix extruded successfully.");
       setProcessState('COMPLETED');
     } catch (error) {
       console.error("Simulation failed:", error);
       const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
       setReflexiveCheck(`CRITICAL FAILURE: ${errorMessage}`);
       setProcessState('ERROR');
+
+      // Trigger emergence proposal on failure
+      setAgentStatus(prev => ({ ...prev, emergence_engine: 'ACTIVE' }));
+      const proposal = await generateEmergentContextProposal({ error: errorMessage, cfdi: 'HIGH' });
+      setEmergentProposal(proposal);
+      setAgentStatus(prev => ({ ...prev, emergence_engine: 'STANDBY' }));
     }
   };
 
@@ -86,7 +102,7 @@ const App: React.FC = () => {
       <Header />
       <main className="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
         <div className="lg:col-span-3">
-          <ControlPanel agentStatus={agentStatus} />
+          <ControlPanel agentStatus={agentStatus} scarArchive={scarArchive} />
         </div>
         <div className="lg:col-span-6 flex flex-col">
           <ProcessFlow phases={phases} />
@@ -95,6 +111,16 @@ const App: React.FC = () => {
             onStart={runSimulation} 
             onReset={resetState} 
           />
+          {emergentProposal && (
+            <div className="mt-4 p-4 bg-black/80 border border-[#E63946] rounded text-sm font-mono">
+                <h3 className="text-[#E63946] font-bold mb-2">EMERGENT PROPOSAL (FIPI TRIGGERED)</h3>
+                <pre className="whitespace-pre-wrap text-gray-300">{emergentProposal}</pre>
+                <div className="mt-4 flex gap-4">
+                    <button className="px-4 py-2 bg-[#E63946] text-white rounded hover:bg-red-700 transition">Accept Context</button>
+                    <button className="px-4 py-2 border border-gray-500 text-gray-300 rounded hover:bg-gray-800 transition" onClick={() => setEmergentProposal(null)}>Reject</button>
+                </div>
+            </div>
+          )}
         </div>
         <div className="lg:col-span-3">
           <MonitorPanel 
@@ -102,6 +128,7 @@ const App: React.FC = () => {
             onSelfTest={handleSelfTest}
             selfTestResults={selfTestResults}
             isProcessing={processState === 'RUNNING'}
+            phases={phases}
           />
         </div>
       </main>
