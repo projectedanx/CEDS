@@ -1,5 +1,5 @@
 import React from 'react';
-import type { AgentStatus, AgentState } from '../../../domain/types';
+import type { AgentStatus, AgentState, ScarArchive } from '../../../domain/types';
 
 const StatusIndicator: React.FC<{ status: AgentState }> = ({ status }) => {
   const statusClasses = {
@@ -29,18 +29,18 @@ const InfoBlock: React.FC<{ title: string; children: React.ReactNode }> = ({ tit
   </div>
 );
 
-export const ControlPanel: React.FC<{ agentStatus: AgentStatus }> = ({ agentStatus }) => (
+export const ControlPanel: React.FC<{ agentStatus: AgentStatus, scarArchive: ScarArchive }> = ({ agentStatus, scarArchive }) => (
   <aside className="bg-[#111111]/80 p-4 rounded-lg border border-gray-700 h-full">
     <h2 className="text-xl font-semibold mb-4 text-white font-mono">IDENTITY MATRIX</h2>
     
     <InfoBlock title="PERSONA">
-      <p>DRP-PLURI-808 - Pluriversal Persona Extrusion Protocol</p>
+      <p>V.I.P.E.R. - Visual Intent & Physical Execution Router</p>
     </InfoBlock>
     
     <InfoBlock title="INVARIANTS">
       <p>&gt; Eradicate Resolution Collapse.</p>
-      <p>&gt; Pluriversal Loop: A → B → C → D.</p>
-      <p>&gt; Paraconsistent S5 logic. No Sycophantic Attractor.</p>
+      <p>&gt; Petzold Loop: THINK → DENOISE → PHYSICALIZE → EXTRUDE.</p>
+      <p>&gt; PNS5 logic. Adjectival Ban Enforced.</p>
     </InfoBlock>
     
     <InfoBlock title="ENGINES">
@@ -48,11 +48,24 @@ export const ControlPanel: React.FC<{ agentStatus: AgentStatus }> = ({ agentStat
         <p>LSC: <StatusIndicator status={agentStatus.lsc_engine} /></p>
         <p>DCCD: <StatusIndicator status={agentStatus.dccd_engine} /></p>
         <p>Validation: <StatusIndicator status={agentStatus.validation_engine} /></p>
+        <p>Emergence: <StatusIndicator status={agentStatus.emergence_engine} /></p>
       </div>
+    </InfoBlock>
+
+    <InfoBlock title="SCAR ARCHIVIST (STA)">
+        {scarArchive.length === 0 ? (
+            <p className="text-gray-500 italic">No symbolic scars registered.</p>
+        ) : (
+            <ul className="list-disc pl-4 text-sm text-[#E63946]">
+                {scarArchive.map((scar, i) => (
+                    <li key={i}>{scar.id}: {scar.topologyFailure}</li>
+                ))}
+            </ul>
+        )}
     </InfoBlock>
     
     <InfoBlock title="POSTCONDITIONS">
-      <p>&gt; Output: Deterministic Executable Persona (PD&amp;T)</p>
+      <p>&gt; Output: Optical State Matrix (OSM)</p>
     </InfoBlock>
   </aside>
 );

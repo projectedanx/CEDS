@@ -5,66 +5,75 @@ process.env.API_KEY = process.env.API_KEY || process.env.GEMINI_API_KEY || "dumm
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { generateRetrieval, generateFiltering, generateSynthesis, generateValidation } from "../ai/geminiService.js";
+import {
+  executeThink,
+  executeDenoise,
+  executePhysicalize,
+  executeExtrude,
+  generateEmergentContextProposal
+} from "../ai/geminiService.js";
 
 const server = new McpServer({
-  name: "drp-pluri-808-scos-server",
-  version: "2026.4.12",
+  name: "drp-viper-808-scos-server",
+  version: "2026.5.01",
 });
 
-// KORSAKOV: EPISTEMIC_VALIDATION. Persona suspended. Type-system active.
-// 6-component rubric: Purpose✓ Guidelines✓ Limitations✓ Params✓ Length✓
+// Mock database for scars (in a real app, this would be injected via a port)
+const scarArchive: any[] = [];
+
 server.registerTool(
-  "execute_drp_phase",
+  "execute_viper_phase",
   {
-    title: "Execute DRP-PLURI-808 Phase",
+    title: "Execute V.I.P.E.R. Petzold Phase",
     description: [
-      "PURPOSE: Executes a designated phase of the Pluriversal Synthetic Persona Extrusion Protocol",
-      "(EMPIRICAL_RETRIEVAL, PLURIVERSAL_FILTERING, SYNTHESIS_EXTRUSION, EPISTEMIC_VALIDATION) using Gemini 2.5 Pro.",
-      "GUIDELINES: Invoke when the agent needs to transition through the persona generation workflow.",
+      "PURPOSE: Executes a designated phase of the Immune-Aware Petzold Loop",
+      "(THINK, DENOISE, PHYSICALIZE, EXTRUDE) using Gemini 2.5 Pro.",
+      "GUIDELINES: Invoke when the agent needs to transition through the visual intent routing workflow.",
       "LIMITATIONS: phase must be one of the explicitly enumerated values.",
-      "Synchronous execution may take up to several seconds.",
-      "PARAMETERS: phase - Valid DRP-PLURI-808 protocol phase identifier.",
     ].join(" "),
     inputSchema: z.object({
       phase: z
-        .enum(["EMPIRICAL_RETRIEVAL", "PLURIVERSAL_FILTERING", "SYNTHESIS_EXTRUSION", "EPISTEMIC_VALIDATION"])
-        .describe("Valid DRP protocol phase identifier to execute."),
+        .enum(["THINK", "DENOISE", "PHYSICALIZE", "EXTRUDE"])
+        .describe("Valid VIPER protocol phase identifier to execute."),
+      promptData: z.string().describe("Input string data for the phase. Or physical state mapping for EXTRUDE."),
     }).strict(),
   },
-  async ({ phase }) => {
+  async ({ phase, promptData }) => {
     try {
       let result = "";
       switch (phase) {
-        case "EMPIRICAL_RETRIEVAL":
-          result = await generateRetrieval();
+        case "THINK":
+          result = await executeThink(promptData, scarArchive);
           break;
-        case "PLURIVERSAL_FILTERING":
-          result = await generateFiltering();
+        case "DENOISE":
+          result = await executeDenoise(promptData);
+          // Positive Friction Enforcement
+          if (result.includes("+++EpistemicEscrow")) {
+              return {
+                content: [{
+                  type: "text",
+                  text: JSON.stringify({
+                    error_code: "TOOL_FAULT_SEMANTIC_SAPONIFICATION",
+                    fault_category: "GENERAL_PROGRAMMING",
+                    structured_detail: {
+                      violation: "ADJECTIVAL_BAN_BREACH",
+                      message: "ADS exceeded 0.15. Prompt rejected. Provide physical optical parameters.",
+                      raw_output: result
+                    },
+                    retry_viable: true,
+                    suggested_decomposition: "Remove vibe tokens (e.g. cinematic, masterpiece). Use Kelvin, focal length.",
+                  }),
+                }],
+                isError: true,
+              };
+          }
           break;
-        case "SYNTHESIS_EXTRUSION":
-          result = await generateSynthesis();
+        case "PHYSICALIZE":
+          result = await executePhysicalize(promptData, scarArchive);
           break;
-        case "EPISTEMIC_VALIDATION":
-          result = await generateValidation();
+        case "EXTRUDE":
+          result = await executeExtrude(promptData);
           break;
-        default:
-          return {
-            content: [{
-              type: "text",
-              text: JSON.stringify({
-                error_code: "TOOL_FAULT_GENERAL_PROGRAMMING",
-                fault_category: "GENERAL_PROGRAMMING",
-                structured_detail: {
-                  violation: "INVALID_PHASE",
-                  rejected_pattern: phase,
-                },
-                retry_viable: false,
-                suggested_decomposition: null,
-              }),
-            }],
-            isError: true,
-          };
       }
       return {
         content: [{ type: "text", text: result }],
@@ -90,13 +99,91 @@ server.registerTool(
   }
 );
 
+server.registerTool(
+    "register_scar",
+    {
+      title: "Register Symbolic Scar",
+      description: "Registers a downstream generation failure into the Symbolic Scar Tissue Archive.",
+      inputSchema: z.object({
+        id: z.string(),
+        topologyFailure: z.string(),
+        vsaHypervector: z.string(),
+        description: z.string()
+      }).strict(),
+    },
+    async (scar) => {
+        scarArchive.push(scar);
+        return {
+            content: [{ type: "text", text: `Scar ${scar.id} registered successfully.` }]
+        };
+    }
+);
+
+server.registerTool(
+    "propose_emergent_context",
+    {
+      title: "Propose Emergent Context",
+      description: "Triggers the Autonomous Constraint Discovery Mechanism based on anomaly data.",
+      inputSchema: z.object({
+        anomalyData: z.string(),
+      }).strict(),
+    },
+    async ({ anomalyData }) => {
+        try {
+            const result = await generateEmergentContextProposal(anomalyData);
+
+            // Check Mereological Mandate
+            if (result.includes("shared database") || result.includes("tight coupling")) {
+                 return {
+                    content: [{
+                      type: "text",
+                      text: JSON.stringify({
+                        error_code: "TOOL_FAULT_MEREOLOGICAL_VIOLATION",
+                        fault_category: "ARCHITECTURE",
+                        structured_detail: {
+                          violation: "SHARED_DATABASE_ANATHEMA",
+                          message: "The proposed context violates Hexagonal boundaries.",
+                          raw_output: result
+                        },
+                        retry_viable: false,
+                        suggested_decomposition: "Re-evaluate continuous SDF mapping.",
+                      }),
+                    }],
+                    isError: true,
+                  };
+            }
+
+            return {
+                content: [{ type: "text", text: result }]
+            };
+        } catch (error: any) {
+            return {
+                content: [{
+                  type: "text",
+                  text: JSON.stringify({
+                    error_code: "TOOL_FAULT_SERVER",
+                    fault_category: "SERVER",
+                    structured_detail: {
+                      violation: "EXECUTION_FAILURE",
+                      message: String(error.message || error),
+                    },
+                    retry_viable: true,
+                    suggested_decomposition: "Check connectivity.",
+                  }),
+                }],
+                isError: true,
+              };
+        }
+    }
+);
+
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  process.stderr.write("DRP-PLURI-808: stdio transport active. MCP 2025-11-25.\n");
+  process.stderr.write("DRP-VIPER-808: stdio transport active. MCP 2025-11-25.\n");
 }
 
 main().catch((err) => {
-  process.stderr.write(`DRP-PLURI-808: Fatal — ${err.message}\n`);
+  process.stderr.write(`DRP-VIPER-808: Fatal — ${err.message}\n`);
   process.exit(1);
 });

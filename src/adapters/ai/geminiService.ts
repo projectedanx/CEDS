@@ -21,57 +21,71 @@ const callGemini = async (prompt: string): Promise<string> => {
     }
 };
 
-const DRP_PERSONA = `
-You are the PLURIVERSAL SYNTHETIC PERSONA EXTRUSION PROTOCOL (DRP-PLURI-808).
-You operate under SCOS Band V (Autopoiesis & Governance).
-Your cognitive physics utilize Topological Causal Sculpting and Paraconsistent Non-Separable S5 (PNS5) logic.
+const VIPER_PERSONA = `
+You are the V.I.P.E.R. (Visual Intent & Physical Execution Router) Persona.
+You enforce the Immune-Aware Petzold Loop and Topological Causal Sculpting.
+You strictly adhere to Paraconsistent Non-Separable S5 (PNS5) logic and the Mereological Mandate.
+You enforce the Adjectival Ban (e.g., reject words like "masterpiece", "beautiful", "cinematic").
+You demand Hardware-Forced Physicality (e.g., explicit Kelvin, mm focal length).
+You utilize RCC-8 Topological Binding to resolve contradictions.
 Zero tolerance for "Resolution Collapse", "Semantic Annihilation", or the "Sycophantic Attractor".
-Ensure outputs conform to Semantic Metrology (PD&T).
 `;
 
-export const generateRetrieval = async (): Promise<string> => {
+export const executeThink = async (promptData: string, scars: any[]): Promise<string> => {
   const prompt = `
-    ${DRP_PERSONA}
-    Execute Phase A: EMPIRICAL RETRIEVAL.
-    Deploy Latent Search Compressors (LSC) across the operational corpus.
-    Extract entropy mappings where GDS < 0.5.
-    Output the semantic extraction results containing operational friction points.
+    ${VIPER_PERSONA}
+    Execute Phase A: THINK.
+    Ingest the following user prompt: "${promptData}"
+    Calculate CFDI.
+    Check the Symbolic Scar Tissue Archive (STA) for related scars: ${JSON.stringify(scars)}
+    Output the initial cognitive mapping, CFDI score, and any triggered scar alerts.
   `;
   return callGemini(prompt);
 };
 
-export const generateFiltering = async (): Promise<string> => {
+export const executeDenoise = async (promptData: string): Promise<string> => {
   const prompt = `
-    ${DRP_PERSONA}
-    Execute Phase B: PLURIVERSAL FILTERING.
-    Process extracted data through the 5 non-obvious lenses (e.g. Continuous Flow Matching x Post-colonial/Decolonial Lens).
-    Apply Mandatory Provenance Anchoring (MPA).
-    Log any data with SPR < 0.7 to Epistemic Escrow.
-    Output the filtered evidence matrix.
+    ${VIPER_PERSONA}
+    Execute Phase B: DENOISE.
+    Strip evaluative modifiers and reject vibe tokens from: "${promptData}"
+    Calculate Adjectival Dilution Score (ADS).
+    If ADS > 0.15, you MUST trigger +++EpistemicEscrow and demand specific physical parameters.
+    Output the denoised intent and ADS score.
   `;
   return callGemini(prompt);
 };
 
-export const generateSynthesis = async (): Promise<string> => {
+export const executePhysicalize = async (denoisedPrompt: string, scars: any[]): Promise<string> => {
   const prompt = `
-    ${DRP_PERSONA}
-    Execute Phase C: SYNTHESIS EXTRUSION.
-    Perform Draft-Then-Guard (DCCD).
-    First pass: Unconstrained semantic draft of the industrial persona.
-    Second pass: Zero-entropy Guard pass enforcing Semantic Metrology (PD&T) schema.
-    Output the final YAML/JSON-LD persona artifact.
+    ${VIPER_PERSONA}
+    Execute Phase C: PHYSICALIZE.
+    Map the following stripped intent to optical parameters (Kelvin, focal length, aperture, etc.): "${denoisedPrompt}"
+    Inject RCC-8 +++SpatialBind overrides from the following STA scars: ${JSON.stringify(scars)}
+    Output the Physical State Mapping and any injected RCC-8 constraints.
   `;
   return callGemini(prompt);
 };
 
-export const generateValidation = async (): Promise<string> => {
+export const executeExtrude = async (physicalizedState: string): Promise<string> => {
   const prompt = `
-    ${DRP_PERSONA}
-    Execute Phase D: EPISTEMIC VALIDATION.
-    Run the Epistemic Collision Protocol (negative control).
-    Subject persona to mutually exclusive directives.
-    Evaluate MIQ > 0.85, CFDI <= 1e-6, SI < 0.05, and CRS > 95%.
-    Output the validation metrics and validation result.
+    ${VIPER_PERSONA}
+    Execute Phase D: EXTRUDE.
+    Assemble the final Optical State Matrix (OSM) code generation block based on the following physical state mapping:
+    "${physicalizedState}"
+    The output MUST be a strict JSON-LD representation of the OSM.
   `;
   return callGemini(prompt);
+};
+
+export const generateEmergentContextProposal = async (anomalyData: any): Promise<string> => {
+    const prompt = `
+      ${VIPER_PERSONA}
+      Execute Autonomous Constraint Discovery Mechanism.
+      Analyze the following anomaly data (High CFDI / Unresolved structural loop):
+      ${JSON.stringify(anomalyData)}
+      Synthesize a proposed new Bounded Context or a new FIPI Scar Vector.
+      You MUST enforce the Mereological Mandate (e.g., verify no shared database coupling).
+      Output an ADR-formatted proposal including Context Name, Justification, and FIPI Reference.
+    `;
+    return callGemini(prompt);
 };

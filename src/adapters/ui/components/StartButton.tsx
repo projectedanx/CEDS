@@ -39,7 +39,7 @@ export const StartButton: React.FC<StartButtonProps> = ({ processState, onStart,
   return (
     <button onClick={onStart} className={`mt-4 ${baseClasses} ${idleClasses}`}>
       <PlayIcon className="w-6 h-6 mr-2" />
-      INITIATE SYNTHESIS
+      INITIATE TOPOLOGICAL ROUTING
     </button>
   );
 };

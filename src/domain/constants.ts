@@ -1,27 +1,27 @@
-import type { Phase, AgentStatus, SelfTestResults } from './types';
+import type { Phase, AgentStatus, SelfTestResults, ScarArchive } from './types';
 
 export const initialPhases: Phase[] = [
   {
-    title: 'Phase A: EMPIRICAL RETRIEVAL',
-    description: 'Empirical Retrieval and Entropy Mapping. Deploy LSC across corpus. Restriction: GDS < 0.5. TCO bounded at $850/cycle. Exit Gate: Complete semantic extraction.',
+    title: 'Phase A: THINK',
+    description: 'Ingest prompt, calculate CFDI, check STA for scars.',
     status: 'PENDING',
     output: null,
   },
   {
-    title: 'Phase B: PLURIVERSAL FILTERING',
-    description: 'Evidence Extraction and Filtering. Process data through 5 non-obvious lenses. Exit Gate: SPR >= 0.7, otherwise Escrow.',
+    title: 'Phase B: DENOISE',
+    description: 'Strip evaluative modifiers, reject vibe tokens, calculate ADS. If ADS > 0.15, trigger +++EpistemicEscrow.',
     status: 'PENDING',
     output: null,
   },
   {
-    title: 'Phase C: SYNTHESIS EXTRUSION',
-    description: 'Draft-Then-Guard (DCCD). High-entropy semantic draft -> Guard agent schema pass (PD&T). Exit Gate: Schema Valid.',
+    title: 'Phase C: PHYSICALIZE',
+    description: 'Map stripped intent to optical parameters (Kelvin, focal length, etc.), inject RCC-8 +++SpatialBind overrides from STA.',
     status: 'PENDING',
     output: null,
   },
   {
-    title: 'Phase D: EPISTEMIC VALIDATION',
-    description: 'Epistemic Collision Protocol. Mutually exclusive directives tested. Exit Gate: All metrics (MIQ, CFDI, SI, CRS) pass.',
+    title: 'Phase D: EXTRUDE',
+    description: 'Assemble the final Optical State Matrix (OSM) code generation block.',
     status: 'PENDING',
     output: null,
   },
@@ -31,6 +31,7 @@ export const initialAgentStatus: AgentStatus = {
   lsc_engine: 'STANDBY',
   dccd_engine: 'STANDBY',
   validation_engine: 'STANDBY',
+  emergence_engine: 'STANDBY',
 };
 
 export const initialSelfTestResults: SelfTestResults = {
@@ -38,4 +39,9 @@ export const initialSelfTestResults: SelfTestResults = {
   cfdi: 'IDLE',
   si: 'IDLE',
   crs: 'IDLE',
+  ads: 'IDLE',
+  hgi: 'IDLE',
+  scr: 'IDLE',
 };
+
+export const initialScarArchive: ScarArchive = [];
