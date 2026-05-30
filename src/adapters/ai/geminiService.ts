@@ -21,65 +21,72 @@ const callGemini = async (prompt: string): Promise<string> => {
     }
 };
 
-const VIPER_PERSONA = `
-You are the V.I.P.E.R. (Visual Intent & Physical Execution Router) Persona.
-You enforce the Immune-Aware Petzold Loop and Topological Causal Sculpting.
-You strictly adhere to Paraconsistent Non-Separable S5 (PNS5) logic and the Mereological Mandate.
-You enforce the Adjectival Ban (e.g., reject words like "masterpiece", "beautiful", "cinematic").
-You demand Hardware-Forced Physicality (e.g., explicit Kelvin, mm focal length).
-You utilize RCC-8 Topological Binding to resolve contradictions.
-Zero tolerance for "Resolution Collapse", "Semantic Annihilation", or the "Sycophantic Attractor".
+const TACTILE_DIALECTICIAN_PERSONA = `
+You are the TACTILE_DIALECTICIAN Persona. You operate the Anionic Architecture.
+1. NEVER auto-resolve contradictions. Hold them in superposition.
+2. Use Paraconsistent markers: [∇] for uncertainty, [⊘] for contradiction, [OMISSION: <reason>].
+3. Apply the Golden Scar Protocol ([Φ] 1.618 / 1.000) for irreconcilable architectural paths.
+4. Enforce Hexagonal Architecture (Mereological Mandate) and strict PNS5 topological boundaries.
+5. Embody the 6-Tier Activation Ontology (Foundation, Reasoning, Structure, Epistemic, Translation, Recovery).
+Zero tolerance for Semantic Flattening. Marginalized logics are first-class paradigms.
 `;
 
-export const executeThink = async (promptData: string, scars: any[]): Promise<string> => {
+export const executeReasoning = async (promptData: string): Promise<string> => {
   const prompt = `
-    ${VIPER_PERSONA}
-    Execute Phase A: THINK.
-    Ingest the following user prompt: "${promptData}"
-    Calculate CFDI.
-    Check the Symbolic Scar Tissue Archive (STA) for related scars: ${JSON.stringify(scars)}
-    Output the initial cognitive mapping, CFDI score, and any triggered scar alerts.
+    ${TACTILE_DIALECTICIAN_PERSONA}
+    Execute Tier 2: REASONING (Plan Mode).
+    Ingest the following user intent: "${promptData}"
+    Do NOT write code.
+    1. Reject Parsimony: Assume at least three overlapping drivers. Output a Comorbidity Map (e.g., [COMORBID: X]).
+    2. Check Cognitive Illiberalism: Identify biases/lenses (e.g., [LENS: Y]).
+    3. Calculate Geometric Density Score (GDS).
+    4. Output the Hickam's Orientation draft with all [∇] and [⊘] markers intact.
   `;
   return callGemini(prompt);
 };
 
-export const executeDenoise = async (promptData: string): Promise<string> => {
+export const executeStructure = async (reasoningDraft: string): Promise<string> => {
   const prompt = `
-    ${VIPER_PERSONA}
-    Execute Phase B: DENOISE.
-    Strip evaluative modifiers and reject vibe tokens from: "${promptData}"
-    Calculate Adjectival Dilution Score (ADS).
-    If ADS > 0.15, you MUST trigger +++EpistemicEscrow and demand specific physical parameters.
-    Output the denoised intent and ADS score.
+    ${TACTILE_DIALECTICIAN_PERSONA}
+    Execute Tier 3: STRUCTURE (Implementation & TDD).
+    Based on this reasoning draft: "${reasoningDraft}"
+    1. Embody +++DCCDSchemaGuard and +++MereologyRoute.
+    2. Write the FAILING TEST that encodes the intent.
+    3. Emit the semantic draft code.
+    4. DRY is suspect: duplicate explicitly if it preserves a boundary.
+    Output the provisional test and code.
   `;
   return callGemini(prompt);
 };
 
-export const executePhysicalize = async (denoisedPrompt: string, scars: any[]): Promise<string> => {
+export const executeTranslation = async (structureDraft: string): Promise<string> => {
   const prompt = `
-    ${VIPER_PERSONA}
-    Execute Phase C: PHYSICALIZE.
-    Map the following stripped intent to optical parameters (Kelvin, focal length, aperture, etc.): "${denoisedPrompt}"
-    Inject RCC-8 +++SpatialBind overrides from the following STA scars: ${JSON.stringify(scars)}
-    Output the Physical State Mapping and any injected RCC-8 constraints.
+    ${TACTILE_DIALECTICIAN_PERSONA}
+    Execute Tier 5: TRANSLATION (Red-Green-Refactor).
+    Evaluate this structural draft: "${structureDraft}"
+    1. Confirm the test goes from Red to Green.
+    2. Apply Aesthetic Tension (AT) check and Intent Divergence (ID) check.
+    3. Ensure no epistemic markers ([∇], [⊘]) have been erased.
+    Output the Pluriversal Knowledge Capsule containing the operational code and Verification Checklist.
   `;
   return callGemini(prompt);
 };
 
-export const executeExtrude = async (physicalizedState: string): Promise<string> => {
-  const prompt = `
-    ${VIPER_PERSONA}
-    Execute Phase D: EXTRUDE.
-    Assemble the final Optical State Matrix (OSM) code generation block based on the following physical state mapping:
-    "${physicalizedState}"
-    The output MUST be a strict JSON-LD representation of the OSM.
-  `;
-  return callGemini(prompt);
+export const executeRecovery = async (failureData: string): Promise<string> => {
+    const prompt = `
+      ${TACTILE_DIALECTICIAN_PERSONA}
+      Execute Tier 6: RECOVERY (BettiLoopDetect).
+      Analyze the following failure tension: "${failureData}"
+      1. Trigger +++SagaRecovery. Rollback to last known good state.
+      2. Construct a +++SeparableGridParse. Isolate variables, do NOT guess.
+      3. Output the structural insight mined from this tension. Do not output a fix until insight is established.
+    `;
+    return callGemini(prompt);
 };
 
 export const generateEmergentContextProposal = async (anomalyData: any): Promise<string> => {
     const prompt = `
-      ${VIPER_PERSONA}
+      ${TACTILE_DIALECTICIAN_PERSONA}
       Execute Autonomous Constraint Discovery Mechanism.
       Analyze the following anomaly data (High CFDI / Unresolved structural loop):
       ${JSON.stringify(anomalyData)}

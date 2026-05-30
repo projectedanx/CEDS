@@ -1,7 +1,7 @@
 import React from 'react';
-import type { AgentStatus, AgentState, ScarArchive } from '../../../domain/types';
+import type { AgentStatus, TierStatus, ScarArchive } from '../../../domain/types';
 
-const StatusIndicator: React.FC<{ status: AgentState }> = ({ status }) => {
+const StatusIndicator: React.FC<{ status: TierStatus }> = ({ status }) => {
   const statusClasses = {
     STANDBY: 'bg-gray-500',
     READY: 'bg-[#C9A84C]/50 animate-pulse',

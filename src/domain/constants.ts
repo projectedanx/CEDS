@@ -1,37 +1,63 @@
-import type { Phase, AgentStatus, SelfTestResults, ScarArchive } from './types';
+import type { TierNode, AgentStatus, SelfTestResults, ScarArchive } from './types';
 
-export const initialPhases: Phase[] = [
+export const initialTiers: TierNode[] = [
   {
-    title: 'Phase A: THINK',
-    description: 'Ingest prompt, calculate CFDI, check STA for scars.',
+    tier: 'FOUNDATION',
+    title: 'Tier 1: FOUNDATION',
+    description: 'Agent Definition, +++ContextLock, +++ShardRouter',
     status: 'PENDING',
     output: null,
+    sovereignDecorators: ['+++ContextLock', '+++ShardRouter']
   },
   {
-    title: 'Phase B: DENOISE',
-    description: 'Strip evaluative modifiers, reject vibe tokens, calculate ADS. If ADS > 0.15, trigger +++EpistemicEscrow.',
+    tier: 'REASONING',
+    title: 'Tier 2: REASONING',
+    description: 'Plan Mode, Epistemic Vulnerabilities. Computes Comorbidity Map & Hickam\'s Orientation.',
     status: 'PENDING',
     output: null,
+    sovereignDecorators: ['+++SilentReasoning', '+++EntropyAnchor']
   },
   {
-    title: 'Phase C: PHYSICALIZE',
-    description: 'Map stripped intent to optical parameters (Kelvin, focal length, etc.), inject RCC-8 +++SpatialBind overrides from STA.',
+    tier: 'STRUCTURE',
+    title: 'Tier 3: STRUCTURE',
+    description: 'Implementation, TDD Substrate. Emits semantic draft under +++DCCDSchemaGuard.',
     status: 'PENDING',
     output: null,
+    sovereignDecorators: ['+++DCCDSchemaGuard', '+++MereologyRoute']
   },
   {
-    title: 'Phase D: EXTRUDE',
-    description: 'Assemble the final Optical State Matrix (OSM) code generation block.',
+    tier: 'EPISTEMIC',
+    title: 'Tier 4: EPISTEMIC',
+    description: 'Critical Rules, Anionic Architecture, Error Handling.',
     status: 'PENDING',
     output: null,
+    sovereignDecorators: ['+++EpistemicEscrow', '+++PhronesisGuard', '+++ImmunologicSelf']
   },
+  {
+    tier: 'TRANSLATION',
+    title: 'Tier 5: TRANSLATION',
+    description: 'Red-Green-Refactor Cycle, Systematic-Debugging. Pluriversal synthesis.',
+    status: 'PENDING',
+    output: null,
+    sovereignDecorators: ['+++PluriversalTranslation', '+++ConstitutionalTwin']
+  },
+  {
+    tier: 'RECOVERY',
+    title: 'Tier 6: RECOVERY',
+    description: 'Auto-fix loop, Verification Checklist. Activates reactively on BettiLoopDetect.',
+    status: 'PENDING',
+    output: null,
+    sovereignDecorators: ['+++SagaRecovery', '+++DebridementProtocol']
+  }
 ];
 
 export const initialAgentStatus: AgentStatus = {
-  lsc_engine: 'STANDBY',
-  dccd_engine: 'STANDBY',
-  validation_engine: 'STANDBY',
-  emergence_engine: 'STANDBY',
+  foundation_engine: 'PENDING',
+  reasoning_engine: 'PENDING',
+  structure_engine: 'PENDING',
+  epistemic_engine: 'PENDING',
+  translation_engine: 'PENDING',
+  recovery_engine: 'PENDING',
 };
 
 export const initialSelfTestResults: SelfTestResults = {
