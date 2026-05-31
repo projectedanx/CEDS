@@ -1,20 +1,24 @@
-export type PhaseStatus = 'PENDING' | 'IN_PROGRESS' | 'COMPLETED' | 'ERROR';
-export type AgentState = 'STANDBY' | 'READY' | 'ACTIVE' | 'ERROR';
+export type ActivationTier = 'FOUNDATION' | 'REASONING' | 'STRUCTURE' | 'EPISTEMIC' | 'TRANSLATION' | 'RECOVERY';
+export type TierStatus = 'PENDING' | 'IN_PROGRESS' | 'ACTIVE' | 'COMPLETED' | 'ESCALATED' | 'QUARANTINED';
 export type ProcessState = 'IDLE' | 'RUNNING' | 'COMPLETED' | 'ERROR';
 export type SelfTestState = 'IDLE' | 'CHECKING' | 'PASS' | 'FAIL';
 
-export interface Phase {
+export interface TierNode {
+  tier: ActivationTier;
   title: string;
   description: string;
-  status: PhaseStatus;
+  status: TierStatus;
   output: string | null;
+  sovereignDecorators: string[];
 }
 
 export interface AgentStatus {
-  lsc_engine: AgentState;
-  dccd_engine: AgentState;
-  validation_engine: AgentState;
-  emergence_engine: AgentState;
+  foundation_engine: TierStatus;
+  reasoning_engine: TierStatus;
+  structure_engine: TierStatus;
+  epistemic_engine: TierStatus;
+  translation_engine: TierStatus;
+  recovery_engine: TierStatus;
 }
 
 export interface SelfTestResults {
@@ -41,3 +45,9 @@ export interface EmergentProposal {
   justification: string;
   fipiReference: string;
 }
+
+export interface ComorbidityMap {
+  drivers: string[];
+}
+
+export type EpistemicMarker = '[∇]' | '[⊘]' | '[OMISSION]' | '[Φ]';

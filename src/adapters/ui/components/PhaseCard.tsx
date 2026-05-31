@@ -1,56 +1,43 @@
 import React from 'react';
-import type { Phase } from '../../../domain/types';
-import { CheckCircleIcon, ClockIcon, ExclamationCircleIcon, CogIcon } from './icons/Icons';
+import type { TierStatus } from '../../../domain/types';
 
-const StatusIcon: React.FC<{ status: Phase['status'] }> = ({ status }) => {
-  switch (status) {
-    case 'PENDING':
-      return <ClockIcon className="w-6 h-6 text-gray-600" />;
-    case 'IN_PROGRESS':
-      return <CogIcon className="w-6 h-6 text-[#C9A84C] animate-spin" />;
-    case 'COMPLETED':
-      return <CheckCircleIcon className="w-6 h-6 text-[#C9A84C]" />;
-    case 'ERROR':
-      return <ExclamationCircleIcon className="w-6 h-6 text-red-500" />;
-    default:
-      return null;
-  }
-};
+interface PhaseCardProps {
+  title: string;
+  description: string;
+  status: TierStatus;
+}
 
-export const PhaseCard: React.FC<{ phase: Phase }> = ({ phase }) => {
-  const cardBorderColor = {
-    PENDING: 'border-gray-800',
-    IN_PROGRESS: 'border-[#C9A84C] shadow-[inset_4px_0_0_0_#C9A84C]',
-    COMPLETED: 'border-[#C9A84C]/50',
-    ERROR: 'border-red-500 shadow-[inset_4px_0_0_0_red]'
-  }
+const PhaseCard: React.FC<PhaseCardProps> = ({ title, description, status }) => {
+  const getStatusColor = () => {
+    switch (status) {
+      case 'PENDING': return 'border-gray-700 bg-gray-900/50 text-gray-500';
+      case 'IN_PROGRESS': return 'border-[#E63946] bg-[#E63946]/10 text-white animate-pulse';
+      case 'COMPLETED': return 'border-[#C9A84C] bg-[#C9A84C]/10 text-gray-200';
+      case 'ESCALATED': return 'border-red-500 bg-red-500/10 text-red-400';
+      case 'QUARANTINED': return 'border-yellow-500 bg-yellow-500/10 text-yellow-400';
+      default: return 'border-gray-700 bg-gray-900/50 text-gray-500';
+    }
+  };
 
-  const headerColor = {
-    PENDING: 'text-gray-400',
-    IN_PROGRESS: 'text-[#C9A84C]',
-    COMPLETED: 'text-[#C9A84C]',
-    ERROR: 'text-red-500'
-  }
+  const getStatusIcon = () => {
+    switch (status) {
+      case 'COMPLETED': return '✓';
+      case 'IN_PROGRESS': return '⟳';
+      case 'ESCALATED': return '⚠';
+      case 'QUARANTINED': return 'Q';
+      default: return '○';
+    }
+  };
 
   return (
-    <div className={`bg-[#0a0a0a] p-4 rounded-sm border transition-all duration-300 ${cardBorderColor[phase.status]}`}>
-      <div className="flex items-center justify-between">
-        <div>
-          <h3 className={`font-mono font-bold text-lg ${headerColor[phase.status]}`}>{phase.title}</h3>
-          <p className="text-sm text-gray-500 font-mono mt-1">{phase.description}</p>
-        </div>
-        <div className="flex-shrink-0 ml-4">
-          <StatusIcon status={phase.status} />
-        </div>
+    <div className={`p-4 rounded border transition-all duration-300 ${getStatusColor()}`}>
+      <div className="flex justify-between items-center mb-2">
+        <h3 className="font-mono font-bold text-sm tracking-wider">{title}</h3>
+        <span className="font-mono">{getStatusIcon()}</span>
       </div>
-      {phase.output && (
-        <div className="mt-4 p-3 bg-black rounded-sm border border-gray-800">
-          <h4 className="text-xs font-semibold text-gray-500 mb-2 font-mono uppercase tracking-wider">Extruded Data:</h4>
-          <pre className="text-xs font-mono whitespace-pre-wrap text-[#C9A84C]/80 overflow-x-auto leading-relaxed">
-            <code>{phase.output}</code>
-          </pre>
-        </div>
-      )}
+      <p className="text-xs opacity-80 font-mono">{description}</p>
     </div>
   );
 };
+
+export default PhaseCard;

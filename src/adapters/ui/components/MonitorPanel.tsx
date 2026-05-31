@@ -1,85 +1,87 @@
 import React from 'react';
-import type { Phase, SelfTestResults, SelfTestState } from '../../../domain/types';
+import type { TierNode, SelfTestResults } from '../../../domain/types';
 
 interface MonitorPanelProps {
-  reflexiveCheck: string;
+  reflexiveCheck: string | null;
   onSelfTest: (test: keyof SelfTestResults) => void;
   selfTestResults: SelfTestResults;
   isProcessing: boolean;
-  phases: Phase[];
+  phases: TierNode[];
 }
 
-const TestButton: React.FC<{ 
-  label: string; 
-  onClick: () => void; 
-  status: SelfTestState;
-  disabled: boolean;
-}> = ({ label, onClick, status, disabled }) => {
-  const baseClasses = "w-full text-left p-2 rounded-md font-mono text-sm transition-all duration-200";
-  const statusClasses = {
-    IDLE: "bg-gray-700 hover:bg-[#C9A84C]/30 text-gray-300 border border-transparent hover:border-[#C9A84C]",
-    CHECKING: "bg-[#C9A84C]/20 text-[#C9A84C] border border-[#C9A84C] animate-pulse",
-    PASS: "bg-[#C9A84C] text-black font-bold",
-    FAIL: "bg-[#E63946] text-white font-bold"
-  };
-  const statusText = {
-    IDLE: 'RUN',
-    CHECKING: '...',
-    PASS: 'PASS',
-    FAIL: 'FAIL'
-  }
-
+const MonitorPanel: React.FC<MonitorPanelProps> = ({
+  reflexiveCheck,
+  onSelfTest,
+  selfTestResults,
+  isProcessing,
+  phases
+}) => {
   return (
-    <button onClick={onClick} disabled={disabled || status !== 'IDLE'} className={`${baseClasses} ${statusClasses[status]} ${disabled && status === 'IDLE' ? 'opacity-50 cursor-not-allowed' : ''}`}>
-      <span className="flex justify-between items-center">
-        <span>{label}</span>
-        <span>[{statusText[status]}]</span>
-      </span>
-    </button>
+    <div className="bg-black/40 border border-gray-700 p-6 rounded-lg h-full flex flex-col font-mono">
+      <h2 className="text-[#C9A84C] text-xl mb-4 border-b border-gray-700 pb-2">Telemetry & Output</h2>
+
+      <div className="mb-6 flex-grow overflow-y-auto pr-2 custom-scrollbar">
+        <h3 className="text-gray-400 text-sm mb-2">Hickam-OODA Output Logs</h3>
+        <div className="bg-black/60 p-4 border border-gray-800 rounded min-h-[300px] text-xs">
+          {phases.map((tier, index) => {
+            if (tier.status !== 'PENDING' && tier.status !== 'IN_PROGRESS' && tier.output) {
+               return (
+                  <div key={index} className="mb-4 text-gray-300">
+                    <span className="text-[#E63946] block mb-1">[{tier.title} OUTPUT]</span>
+                    <pre className="whitespace-pre-wrap break-words">{tier.output}</pre>
+                  </div>
+               )
+            }
+            if (tier.status === 'IN_PROGRESS') {
+               return (
+                 <div key={index} className="mb-4 text-[#C9A84C] animate-pulse">
+                    <span className="block mb-1">[{tier.title} EXECUTING...]</span>
+                 </div>
+               )
+            }
+            return null;
+          })}
+        </div>
+      </div>
+
+      <div className="mb-6">
+        <h3 className="text-gray-400 text-sm mb-2">Epistemic Validation</h3>
+        <div className={`p-3 rounded border text-sm ${
+          reflexiveCheck?.includes('CRITICAL')
+            ? 'bg-red-900/20 border-red-800 text-red-400'
+            : 'bg-green-900/20 border-green-800 text-green-400'
+        }`}>
+          {reflexiveCheck || "Awaiting sequence activation..."}
+        </div>
+      </div>
+
+      <div>
+        <h3 className="text-gray-400 text-sm mb-2">Manual Verification Gates</h3>
+        <div className="grid grid-cols-2 gap-2">
+          {Object.entries(selfTestResults).map(([key, state]) => (
+            <button
+              key={key}
+              onClick={() => onSelfTest(key as keyof SelfTestResults)}
+              disabled={isProcessing || state === 'CHECKING'}
+              className={`text-xs py-2 px-3 rounded border transition flex justify-between items-center ${
+                state === 'PASS' ? 'bg-green-900/30 border-green-700 text-green-400' :
+                state === 'FAIL' ? 'bg-red-900/30 border-red-700 text-red-400' :
+                state === 'CHECKING' ? 'bg-yellow-900/30 border-yellow-700 text-yellow-400' :
+                'bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700'
+              } disabled:opacity-50 disabled:cursor-not-allowed`}
+            >
+              <span className="uppercase">{key}</span>
+              <span>
+                {state === 'IDLE' ? 'RUN' :
+                 state === 'CHECKING' ? '...' :
+                 state === 'PASS' ? 'OK' : 'ERR'}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
   );
-}
-
-export const MonitorPanel: React.FC<MonitorPanelProps> = ({ reflexiveCheck, onSelfTest, selfTestResults, isProcessing, phases }) => {
-    
-    // Find the output from the final EXTRUDE phase if completed
-    const finalOutput = phases.find(p => p.title.includes('EXTRUDE'))?.output;
-
-    return (
-      <aside className="bg-[#111111]/80 p-4 rounded-lg border border-gray-700 h-full flex flex-col">
-        <div className="mb-4">
-          <h2 className="text-xl font-semibold text-white mb-2 font-mono">CALIBRATION</h2>
-          <div className="space-y-2">
-            <TestButton label="ADS (Adjectival Dilution)" onClick={() => onSelfTest('ads')} status={selfTestResults.ads} disabled={isProcessing}/>
-            <TestButton label="HGI (Hardware-Forced)" onClick={() => onSelfTest('hgi')} status={selfTestResults.hgi} disabled={isProcessing}/>
-            <TestButton label="SCR (Scar Integration)" onClick={() => onSelfTest('scr')} status={selfTestResults.scr} disabled={isProcessing}/>
-            <TestButton label="CFDI (Fidelity)" onClick={() => onSelfTest('cfdi')} status={selfTestResults.cfdi} disabled={isProcessing}/>
-          </div>
-        </div>
-
-        <div className="flex-grow flex flex-col">
-          <h2 className="text-xl font-semibold text-white mb-2 font-mono">EPISTEMIC ESCROW</h2>
-          <div className="flex-grow bg-black/50 p-3 rounded-md text-sm font-mono text-gray-300 overflow-y-auto min-h-[150px] border border-gray-800 flex flex-col gap-4">
-
-            {/* Status Message */}
-            {reflexiveCheck && (
-                <div className={`p-2 border ${reflexiveCheck.includes('FAILURE') ? 'border-[#E63946] text-[#E63946]' : 'border-[#C9A84C] text-[#C9A84C]'}`}>
-                    {reflexiveCheck}
-                </div>
-            )}
-
-            {/* Extruded Payload Display */}
-            {finalOutput ? (
-                <div>
-                    <h3 className="text-xs uppercase tracking-widest text-gray-500 mb-1 border-b border-gray-800 pb-1">[OPTICAL STATE MATRIX]</h3>
-                    <pre className="text-xs whitespace-pre-wrap text-[#C9A84C]/90 overflow-x-auto">
-                        {finalOutput}
-                    </pre>
-                </div>
-            ) : (
-                <span className="text-gray-600 italic">Awaiting extrusion...</span>
-            )}
-          </div>
-        </div>
-      </aside>
-    );
 };
+
+export default MonitorPanel;
